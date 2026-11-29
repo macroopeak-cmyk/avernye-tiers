@@ -656,6 +656,11 @@ export default function Home() {
     setIsInfoOpen(true)
   }
 
+  const scrollToSection = (id: string) => {
+    goTo("home")
+    setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 80)
+  }
+
   const scrollToTierTest = () => {
     document.getElementById("tier-test")?.scrollIntoView({ behavior: "smooth", block: "center" })
   }
@@ -823,9 +828,9 @@ export default function Home() {
   }
 
   const CardHeader = ({ title, subtitle }: { title: string; subtitle?: string }) => (
-    <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
+    <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
       <div>
-        <h1 className="text-xl font-extrabold text-white tracking-tight">{title}</h1>
+        <h1 className="text-[22px] leading-tight font-bold text-white">{title}</h1>
         {subtitle && <p className="text-[11px] text-zinc-400 mt-1">{subtitle}</p>}
       </div>
       <div className="flex items-center gap-5">
@@ -887,7 +892,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#0d121a] text-white flex flex-col w-full">
-      <div className={`${MaxW} pt-6 flex flex-col gap-8`}>
+      <div className={`${MaxW} pt-6 flex flex-col gap-10`}>
 
         {/* ===== ШАПКА ===== */}
         <header className="grid grid-cols-[auto_1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4 bg-[#0f141c] border border-[#171f2b] rounded-2xl px-4 py-3 relative z-40">
@@ -1204,7 +1209,7 @@ export default function Home() {
             </section>
 
             {/* FAQ */}
-            <section className="flex flex-col gap-4">
+            <section id="faq" className="flex flex-col gap-4 scroll-mt-6">
               <div>
                 <h2 className="text-xl font-extrabold tracking-tight">{t("faqTitle")}</h2>
                 <p className="text-xs text-zinc-400 mt-1">{t("faqDesc")}</p>
@@ -1252,7 +1257,7 @@ export default function Home() {
                   <button
                     key={mode.id}
                     onClick={() => setSelectedMode(mode.id)}
-                    className={`w-[100px] shrink-0 flex flex-col items-center gap-1.5 pt-3 pb-2.5 rounded-t-2xl border border-b-0 transition cursor-pointer ${
+                    className={`w-[100px] shrink-0 flex flex-col items-center gap-1.5 pt-3 pb-2.5 rounded-t-[18px] border border-b-0 transition cursor-pointer ${
                       isActive
                         ? "bg-[#0f151e] border-[#171f2b] text-white border-b-2 border-b-white"
                         : "bg-[#0c1119] border-[#141b26] text-zinc-500 hover:text-zinc-300"
@@ -1266,7 +1271,7 @@ export default function Home() {
             </div>
 
             {/* Контент режима */}
-            <div className={`${CARD} rounded-3xl rounded-tl-none p-6 -mt-px`}>
+            <div className={`${CARD} rounded-3xl rounded-tl-none px-[30px] pt-[22px] pb-[30px] -mt-px`}>
               {selectedMode === "overall" && (
                 <>
                   <CardHeader
@@ -1517,33 +1522,71 @@ export default function Home() {
           </div>
         )}
 
-        {/* ===== FOOTER ===== */}
-        <footer className={`${CARD} rounded-2xl px-8 py-8 mb-8 grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr_1fr] gap-8`}>
-          <div className="flex flex-col gap-3">
-            <img src="/logo.png" alt="IncTiers Logo" className="h-9 w-auto object-contain self-start" />
-            <p className="text-xs text-zinc-400 leading-relaxed max-w-xs">{t("footerDesc")}</p>
-          </div>
-          <div className="flex flex-col gap-2 text-xs">
-            {FOOTER_COL_1.map((id) => (
-              <button key={id} onClick={() => goTo("rankings", id)} className="text-left text-zinc-400 hover:text-white transition cursor-pointer">
-                {modeById(id)?.label || id}
-              </button>
-            ))}
-          </div>
-          <div className="flex flex-col gap-2 text-xs">
-            {FOOTER_COL_2.map((id) => (
-              <button key={id} onClick={() => goTo("rankings", id)} className="text-left text-zinc-400 hover:text-white transition cursor-pointer">
-                {modeById(id)?.label || id}
-              </button>
-            ))}
-          </div>
-          <div className="flex flex-col gap-2 text-xs">
-            <button onClick={() => goTo("server-ip")} className="text-left text-zinc-400 hover:text-white transition cursor-pointer">{t("serverIp")}</button>
-            <button onClick={() => goTo("events")} className="text-left text-zinc-400 hover:text-white transition cursor-pointer">{t("events")}</button>
-            <a href={DISCORD_URL} target="_blank" rel="noreferrer" className="text-zinc-400 hover:text-white transition">Discord</a>
-          </div>
-        </footer>
       </div>
+
+      {/* ===== FOOTER ===== */}
+      <footer className="mt-20 w-full border-t border-[#141c28]">
+        <div className="mx-auto w-full max-w-[1280px] px-[52px]">
+          <div className="pt-[50px] pb-10 grid grid-cols-1 lg:grid-cols-[1fr_406px_220px] gap-10">
+            <div className="flex flex-col items-start gap-4">
+              <img src="/logo.png" alt="IncTiers Logo" className="h-9 w-auto object-contain" />
+              <p className="text-[13px] text-zinc-300/80 leading-relaxed max-w-[340px]">{t("footerDesc")}</p>
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-3 bg-[#1b2536] rounded-lg pl-4 pr-2 py-2.5 w-fit">
+                  <span className="text-[15px] font-bold tracking-wide text-white">{SERVER_IP}</span>
+                  <button
+                    onClick={copyServerIp}
+                    className="w-6 h-6 rounded-md bg-[#141c2a] flex items-center justify-center text-zinc-300 hover:text-white cursor-pointer"
+                    aria-label="Copy IP"
+                  >
+                    {copiedIp ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  </button>
+                </div>
+                <span className="text-[10px] text-zinc-400">{VERSIONS}</span>
+              </div>
+            </div>
+
+            <div>
+              <div className="text-[10px] font-semibold tracking-wider text-zinc-400 uppercase mb-4">Rankings</div>
+              <div className="grid grid-cols-2 gap-x-8">
+                {[FOOTER_COL_1, FOOTER_COL_2].map((col, ci) => (
+                  <div key={ci} className="flex flex-col gap-[18px]">
+                    {col.map((id) => (
+                      <button
+                        key={id}
+                        onClick={() => goTo("rankings", id)}
+                        className="flex items-center gap-2 text-[13px] text-zinc-400 hover:text-white transition cursor-pointer w-fit"
+                      >
+                        {id === "overall" ? (
+                          <Trophy className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+                        ) : (
+                          <img src={getModeIcon(id) || modeById(id)?.icon} alt="" className="w-3.5 h-3.5 object-contain" />
+                        )}
+                        <span>{id === "overall" ? "Overall" : modeById(id)?.label || id}</span>
+                      </button>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="text-[10px] font-semibold tracking-wider text-zinc-400 uppercase mb-4">Explore</div>
+              <div className="flex flex-col gap-[18px] text-[13px] text-zinc-400">
+                <button onClick={() => goTo("server-ip")} className="text-left hover:text-white transition cursor-pointer w-fit">{t("serverIp")}</button>
+                <button onClick={() => goTo("events")} className="text-left hover:text-white transition cursor-pointer w-fit">{t("events")}</button>
+                <button onClick={() => scrollToSection("tier-test")} className="text-left hover:text-white transition cursor-pointer w-fit">{t("guides")}</button>
+                <button onClick={() => scrollToSection("faq")} className="text-left hover:text-white transition cursor-pointer w-fit">FAQ</button>
+              </div>
+            </div>
+          </div>
+
+          <div className="border-t border-[#141c28] py-6 flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs text-zinc-400">
+            <span>© {new Date().getFullYear()} IncTiers. All rights reserved.</span>
+            <span>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
+          </div>
+        </div>
+      </footer>
 
       {selectedPlayer && (
         <PlayerModal player={selectedPlayer} isOpen={!!selectedPlayer} onClose={() => setSelectedPlayer(null)} />
