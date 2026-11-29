@@ -839,9 +839,14 @@ const RAW_PLAYERS: Player[] = [
     id: 411,
     username: "K1RBE",
     region: "EU",
-    tiers: {
-      Vanilla: "HT1",
-    },
+    tiers: {},
+  },
+  {
+    id: 2151,
+    username: "Celvort",
+    region: "EU",
+    staffRole: "Co-Owner",
+    tiers: { Mace: "LT4", Sword: "HT5" },
   },
   // --- 30 НОВЫХ ИГРОКОВ ---
   { id: 1001, username: "ApexOverlord", region: "EU", tiers: { Sword: "HT4", Vanilla: "HT3", UHC: "HT3" } },
