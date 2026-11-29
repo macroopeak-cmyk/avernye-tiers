@@ -1084,7 +1084,8 @@ export default function Home() {
         {activeTab === "home" && (
           <div className="flex flex-col gap-12">
             {/* Hero + Top players */}
-            <section className={`${CARD} rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-2`}>
+            <section className={`${CARD} rounded-3xl overflow-hidden flex flex-col`}>
+              <div className="grid grid-cols-1 lg:grid-cols-2">
               <div className="p-10 flex flex-col justify-center gap-6 bg-gradient-to-br from-[#121923] to-[#0f151e]">
                 <img src="/logo.png" alt="IncTiers Logo" className="h-20 w-auto object-contain self-start" />
                 <div>
@@ -1120,34 +1121,42 @@ export default function Home() {
                 </div>
                 <RankingTable players={rankedPlayers.slice(0, 3)} selectedMode="overall" compact />
               </div>
-            </section>
+              </div>
 
-            {/* Server bar */}
-            <section className={`${CARD} rounded-2xl px-6 py-4 flex flex-wrap items-center gap-x-8 gap-y-3`}>
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-amber-500/15 flex items-center justify-center">
-                  <Trophy className="w-5 h-5 text-amber-400" />
+              {/* Server bar (внутри карточки, как на MCTiers) */}
+              <div className="border-t border-[#171f2b] px-6 py-5 flex flex-wrap items-center gap-x-10 gap-y-4 bg-gradient-to-r from-transparent to-[#0f1827]/60">
+                <div className="flex items-center gap-4">
+                  <img src="/overall.svg" alt="" className="w-11 h-11 object-contain" />
+                  <div className="flex flex-col gap-1.5">
+                    <div className="text-[10px] tracking-wider text-zinc-400 uppercase leading-none">{t("serverIpLabel")}</div>
+                    <div className="flex items-center gap-4 bg-[#1b2536] rounded-xl pl-5 pr-2.5 py-2.5 w-fit">
+                      <span className="text-[19px] font-bold tracking-wide text-white">{SERVER_IP}</span>
+                      <button
+                        onClick={copyServerIp}
+                        className="w-7 h-7 rounded-md bg-[#141c2a] flex items-center justify-center text-zinc-300 hover:text-white transition cursor-pointer"
+                        aria-label="Copy IP"
+                      >
+                        {copiedIp ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                      </button>
+                    </div>
+                  </div>
                 </div>
                 <div className="flex flex-col gap-1">
-                  <div className="text-[9px] tracking-wider text-zinc-400 uppercase leading-none">{t("serverIpLabel")}</div>
-                  <IpPill />
-                </div>
-              </div>
-              <div className="flex flex-col gap-0.5 text-xs">
-                <div className="flex items-center gap-2 font-semibold text-white">
-                  <span className={`w-2 h-2 rounded-full ${status ? (status.online ? "bg-emerald-500" : "bg-red-500") : "bg-zinc-600"}`} />
-                  {status ? (status.online ? t("online") : t("offline")) : "…"}
-                </div>
-                {status?.online && status.players !== undefined && (
-                  <div className="text-zinc-400 text-[11px]">
-                    {status.players.toLocaleString()} / {(status.max ?? 0).toLocaleString()} {t("playersOnline")}
+                  <div className="flex items-center gap-2 text-[15px] font-bold text-white">
+                    <span className={`w-2.5 h-2.5 rounded-full ${status ? (status.online ? "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.7)]" : "bg-red-500") : "bg-zinc-600"}`} />
+                    {status ? (status.online ? t("online") : t("offline")) : "…"}
                   </div>
-                )}
+                  {status?.online && status.players !== undefined && (
+                    <div className="text-zinc-400 text-xs">
+                      {status.players.toLocaleString()} / {(status.max ?? 0).toLocaleString()} {t("playersOnline")}
+                    </div>
+                  )}
+                </div>
+                <div className="text-xs text-zinc-400">{VERSIONS}</div>
+                <button onClick={() => goTo("server-ip")} className="group ml-auto text-xs text-zinc-400 hover:text-white flex items-center gap-1.5 cursor-pointer transition">
+                  {t("serverIp")} <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                </button>
               </div>
-              <div className="text-[11px] text-zinc-400">{VERSIONS}</div>
-              <button onClick={() => goTo("server-ip")} className="ml-auto text-[11px] text-zinc-400 hover:text-white flex items-center gap-1 cursor-pointer transition">
-                {t("serverIp")} <ArrowRight className="w-3 h-3" />
-              </button>
             </section>
 
             {/* Gamemodes */}
@@ -1205,48 +1214,61 @@ export default function Home() {
 
             {/* Tiers and points + Titles */}
             <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className={`${CARD} rounded-3xl p-6 flex flex-col gap-4`}>
+              <div className={`${CARD} rounded-3xl p-8 flex flex-col gap-6`}>
                 <div>
-                  <h3 className="text-lg font-extrabold">{t("tiersAndPoints")}</h3>
-                  <p className="text-xs text-zinc-400 mt-1 leading-relaxed">{t("tiersAndPointsDesc")}</p>
+                  <h3 className="text-[26px] leading-tight font-bold">{t("tiersAndPoints")}</h3>
+                  <p className="text-sm text-zinc-400 mt-2 leading-relaxed">
+                    {t("tiersAndPointsDesc").split(/(High|Low)/).map((part: string, i: number) =>
+                      part === "High" || part === "Low" ? <b key={i} className="text-white">{part}</b> : part
+                    )}
+                  </p>
                 </div>
-                <div className="flex flex-col gap-2">
-                  {TIER_ROWS.map((row, i) => (
-                    <div key={row.name} className={`flex items-center justify-between rounded-lg px-4 py-3 ${row.row}`}>
-                      <div className="flex items-center gap-2 text-sm font-bold">
-                        {row.trophy ? <Trophy className={`w-4 h-4 ${row.trophy}`} /> : <span className="w-4" />}
-                        <span>{row.name}</span>
+                <div className="flex flex-col gap-[7px]">
+                  {[
+                    { bg: "bg-[#4a3a17]", text: "text-[#f5b73b]", trophy: "text-[#f5b73b] fill-[#f5b73b]", chip: "text-[#f5c542]" },
+                    { bg: "bg-[#2e3543]", text: "text-[#c9d1dd]", trophy: "text-[#cbd5e1] fill-[#cbd5e1]", chip: "text-[#d6dde8]" },
+                    { bg: "bg-[#3b2a1d]", text: "text-[#e0883a]", trophy: "text-[#e0883a] fill-[#e0883a]", chip: "text-[#e8944a]" },
+                    { bg: "bg-[#131a26]", text: "text-[#c5cddb]", trophy: "", chip: "text-[#c5cddb]" },
+                    { bg: "bg-[#131a26]", text: "text-[#c5cddb]", trophy: "", chip: "text-[#c5cddb]" },
+                  ].map((style, i) => {
+                    const row = TIER_ROWS[i]
+                    return (
+                      <div key={row.name} className={`flex items-center justify-between rounded-xl px-4 h-[44px] transition-transform duration-200 hover:translate-x-0.5 ${style.bg}`}>
+                        <div className={`flex items-center gap-2.5 text-[16px] font-semibold ${style.text}`}>
+                          {style.trophy ? <Trophy className={`w-5 h-5 ${style.trophy}`} /> : <span className="w-5" />}
+                          <span>{row.name}</span>
+                        </div>
+                        <div className={`flex items-center gap-2 text-[11px] font-semibold ${style.chip}`}>
+                          <span className="flex items-center gap-1 bg-black/30 rounded-full px-3 py-1.5">
+                            <ChevronsUp className="w-3 h-3" /> HT{i + 1} · {row.ht} {t("pts")}
+                          </span>
+                          <span className="flex items-center gap-1 bg-black/30 rounded-full px-3 py-1.5">
+                            <ChevronUp className="w-3 h-3" /> LT{i + 1} · {row.lt} {t("pts")}
+                          </span>
+                        </div>
                       </div>
-                      <div className="flex items-center gap-2 text-[10px] font-bold">
-                        <span className="flex items-center gap-1 bg-black/30 rounded-full px-2.5 py-1">
-                          <ChevronsUp className="w-3 h-3" /> HT{i + 1} · {row.ht} {t("pts")}
-                        </span>
-                        <span className="flex items-center gap-1 bg-black/30 rounded-full px-2.5 py-1">
-                          <ChevronUp className="w-3 h-3" /> LT{i + 1} · {row.lt} {t("pts")}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
+                    )
+                  })}
                 </div>
               </div>
 
-              <div className={`${CARD} rounded-3xl p-6 flex flex-col gap-4`}>
+              <div className={`${CARD} rounded-3xl p-8 flex flex-col gap-6`}>
                 <div>
-                  <h3 className="text-lg font-extrabold">{t("titles")}</h3>
-                  <p className="text-xs text-zinc-400 mt-1">{t("titlesDesc")}</p>
+                  <h3 className="text-[26px] leading-tight font-bold">{t("titles")}</h3>
+                  <p className="text-sm text-zinc-400 mt-2 leading-relaxed">{t("titlesDesc")}</p>
                 </div>
-                <div className="flex flex-col gap-3.5">
+                <div className="flex flex-col gap-[14px]">
                   {TITLE_ROWS.map((row) => (
-                    <div key={row.name} className="flex items-start gap-3">
-                      <Gem className="w-5 h-5 mt-0.5 shrink-0" style={{ color: row.color }} />
+                    <div key={row.name} className="flex items-center gap-4">
+                      <img src={TITLE_ICONS[row.name]} alt="" className="w-[30px] h-[30px] object-contain shrink-0" />
                       <div className="flex-1">
-                        <div className="flex items-center justify-between text-xs">
-                          <span className="font-bold" style={{ color: row.color }}>{row.name}</span>
-                          <span className="text-zinc-400 text-[11px]">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[15px] font-semibold" style={{ color: row.color }}>{row.name}</span>
+                          <span className="text-zinc-400 text-xs">
                             {row.min === 0 ? `${t("under")} 10 ${t("pointsWord")}` : `${row.min}+ ${t("pointsWord")}`}
                           </span>
                         </div>
-                        <div className="h-1 bg-zinc-800 rounded-full mt-1.5 overflow-hidden">
+                        <div className="h-[5px] bg-[#0a0e15] rounded-full mt-1.5 overflow-hidden">
                           <div className="h-full rounded-full" style={{ width: `${row.width}%`, backgroundColor: row.color }} />
                         </div>
                       </div>
@@ -1275,33 +1297,35 @@ export default function Home() {
             {/* FAQ */}
             <section id="faq" className="flex flex-col gap-4 scroll-mt-6">
               <div>
-                <h2 className="text-xl font-extrabold tracking-tight">{t("faqTitle")}</h2>
-                <p className="text-xs text-zinc-400 mt-1">{t("faqDesc")}</p>
+                <h2 className="text-[26px] leading-tight font-bold">{t("faqTitle")}</h2>
+                <p className="text-sm text-zinc-400 mt-1.5">{t("faqDesc")}</p>
               </div>
               <div className={`${CARD} rounded-2xl overflow-hidden divide-y divide-[#171f2b]`}>
                 {FAQ_KEYS.map((n) => {
                   const open = openFaq === n
                   return (
-                    <div key={n} className={`relative ${open ? "bg-[#121923]" : ""}`}>
-                      {open && <span className="absolute left-0 top-0 bottom-0 w-0.5 bg-amber-400" />}
+                    <div key={n} className={`relative transition-colors duration-300 ${open ? "bg-[#121923]" : "hover:bg-white/[0.02]"}`}>
+                      <span className={`absolute left-0 top-0 bottom-0 w-0.5 bg-amber-400 origin-center transition-transform duration-300 ${open ? "scale-y-100" : "scale-y-0"}`} />
                       <button
                         onClick={() => setOpenFaq(open ? null : n)}
-                        className="w-full flex items-center gap-4 px-6 py-5 text-left cursor-pointer"
+                        className="w-full flex items-center gap-5 px-6 h-[66px] text-left cursor-pointer"
                       >
-                        <span className={`text-[11px] font-semibold w-5 ${open ? "text-amber-400" : "text-zinc-500"}`}>{String(n).padStart(2, "0")}</span>
-                        <span className="flex-1 text-sm font-semibold text-white">{t(`faq${n}q`)}</span>
-                        <span className={`w-7 h-7 rounded-md flex items-center justify-center ${open ? "bg-amber-500/15 text-amber-400" : "bg-[#1a2230] text-zinc-300"}`}>
-                          {open ? <X className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                        <span className={`text-[13px] w-5 transition-colors duration-300 ${open ? "text-amber-400" : "text-zinc-400"}`}>{String(n).padStart(2, "0")}</span>
+                        <span className="flex-1 text-[16px] font-semibold text-[#e5e9f0]">{t(`faq${n}q`)}</span>
+                        <span className={`w-[30px] h-[30px] rounded-lg flex items-center justify-center transition-colors duration-300 ${open ? "bg-amber-500/15 text-amber-400" : "bg-[#1a2434] text-zinc-300"}`}>
+                          <Plus className={`w-4 h-4 transition-transform duration-300 ${open ? "rotate-45" : ""}`} />
                         </span>
                       </button>
-                      {open && (
-                        <div className="px-6 pb-6 pl-[68px] max-w-3xl">
-                          <p className="text-[13px] text-zinc-400 leading-relaxed">{t(`faq${n}a`)}</p>
-                          <button onClick={openInfo} className="mt-3 text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1 cursor-pointer">
-                            {t("learnMore")} <ArrowRight className="w-3 h-3" />
-                          </button>
+                      <div className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                        <div className="overflow-hidden">
+                          <div className="px-6 pb-6 pl-[68px] max-w-3xl">
+                            <p className="text-[14px] text-zinc-400 leading-relaxed">{t(`faq${n}a`)}</p>
+                            <button onClick={openInfo} className="group mt-3 text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1 cursor-pointer">
+                              {t("learnMore")} <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
+                            </button>
+                          </div>
                         </div>
-                      )}
+                      </div>
                     </div>
                   )
                 })}
