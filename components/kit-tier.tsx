@@ -74,12 +74,12 @@ export default function KitTier({ selectedKit }: KitTierProps) {
   return (
     <div className="w-full">
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 items-start">
-        {TIERS_ORDER.map((tierName) => {
+        {TIERS_ORDER.map((tierName, colIndex) => {
           const list = columns[tierName]
           const h = HEADERS[tierName]
 
           return (
-            <div key={tierName} className="flex flex-col">
+            <div key={tierName} className="mode-fade flex flex-col" style={{ animationDelay: `${colIndex * 60}ms` }}>
               <div className={`h-[50px] rounded-t-xl flex items-center justify-center gap-2 text-[22px] font-bold ${h.bg} ${h.text}`}>
                 {h.icon && (
                   <img
