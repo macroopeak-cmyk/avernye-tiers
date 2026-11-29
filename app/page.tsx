@@ -1,7 +1,8 @@
 "use client"
 
 import { useState, useEffect, KeyboardEvent, ReactNode, ComponentType } from "react"
-import { INITIAL_PLAYERS, calculatePlayerPoints, getPlayerTitle, RankedPlayer, Player } from "@/lib/tiers-data"
+import { INITIAL_PLAYERS, calculatePlayerPoints, getPlayerTitle, getTierPoints, normalizeTierEntry, RankedPlayer, Player } from "@/lib/tiers-data"
+import { getTitleInfo } from "@/components/mc-ui"
 import { RankingTable } from "@/components/ranking-table"
 import KitTier from "@/components/kit-tier"
 import { PlayerModal } from "@/components/player-modal"
@@ -477,10 +478,36 @@ const languages = [
 ]
 
 const SERVER_IP = "Incorrect.play.ski"
+const DISCORD_LINKS = [
+  { label: "Incorrect", url: "https://discord.gg/rzAfuzV3YP" },
+  { label: "IncTiers", url: "https://discord.gg/WVZnDmHpF5" },
+]
+const MODE_FULL_NAMES: Record<string, string> = {
+  Vanilla: "Vanilla (Crystal PvP)",
+  NethOP: "NethOP (Netherite OP)",
+  Pot: "Pot (Potion PvP)",
+}
+const REGION_FULL: Record<string, string> = {
+  EU: "Europe",
+  NA: "North America",
+  AS: "Asia",
+  CIS: "CIS",
+  ME: "Middle East",
+  AU: "Australia",
+}
+const PROFILE_TIER_PILL = (tier: string) => {
+  const t = tier.toUpperCase()
+  const lt = t.startsWith("LT")
+  if (t.includes("1")) return "bg-[#6e5a22] text-[#f5c542]"
+  if (t.includes("2")) return lt ? "bg-[#454d5b] text-[#d0d6df]" : "bg-[#5b6474] text-[#e5e9f0]"
+  if (t.includes("3")) return "bg-[#6b3d22] text-[#e0883a]"
+  if (t.includes("4")) return "bg-[#3a3560] text-[#a9a3e0]"
+  return "bg-[#2e3543] text-[#8b97ab]"
+}
 const DISCORD_URL = "https://discord.gg/Y8e2REfz3A"
 const VERSIONS = "Java 1.21 - 26.3 · Bedrock"
 
-type TabId = "home" | "rankings" | "server-ip" | "events"
+type TabId = "home" | "rankings" | "server-ip" | "events" | "profile"
 
 // Режимы (вкладки рейтингов). title — заголовок как на скриншотах
 const MODES = [
@@ -574,6 +601,7 @@ export default function Home() {
   const [selectedMode, setSelectedMode] = useState<string>("overall")
   const [searchQuery, setSearchQuery] = useState<string>("")
   const [selectedPlayer, setSelectedPlayer] = useState<Player | null>(null)
+  const [profilePlayer, setProfilePlayer] = useState<Player | null>(null)
   const [errorText, setErrorText] = useState<string>("")
   const [isInfoOpen, setIsInfoOpen] = useState<boolean>(false)
   const [isModeLoading, setIsModeLoading] = useState<boolean>(false)
@@ -683,6 +711,33 @@ export default function Home() {
     setIsDiscordMenuOpen(false)
     setIsLangMenuOpen(false)
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" })
+  }
+
+  const openProfile = (player: Player) => {
+    setSelectedPlayer(null)
+    setProfilePlayer(player)
+    goTo("profile")
+  }
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const username = String((e as CustomEvent).detail || "")
+      const found = INITIAL_PLAYERS.find((p) => p.username === username)
+      if (found) {
+        setSelectedPlayer(null)
+        setProfilePlayer(found)
+        setActiveTab("profile")
+        window.scrollTo({ top: 0, behavior: "smooth" })
+      }
+    }
+    window.addEventListener("inctiers:view-profile", handler)
+    return () => window.removeEventListener("inctiers:view-profile", handler)
+  }, [])
+
+  const openInfoTab = (tab: "titles" | "points" | "test" | "kit") => {
+    goTo("rankings", "overall")
+    setInfoTab(tab)
+    setIsInfoOpen(true)
   }
 
   const openInfo = () => {
@@ -1002,19 +1057,21 @@ export default function Home() {
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${isDiscordMenuOpen ? "rotate-180" : ""}`} />
               </button>
               {isDiscordMenuOpen && (
-                <div className="drop-in absolute left-0 top-full mt-2 w-[404px] bg-[#0f1620] border border-[#1a2332] rounded-xl shadow-2xl z-50 p-3 grid grid-cols-2 gap-x-4 gap-y-2 text-left">
-                  {GAMEMODE_IDS.map((id) => (
+                <div className="drop-in absolute left-0 top-full mt-2 w-[240px] bg-[#0f1620] border border-[#1a2332] rounded-xl shadow-2xl z-50 p-2 flex flex-col gap-1 text-left">
+                  {DISCORD_LINKS.map((d) => (
                     <a
-                      key={id}
-                      href={DISCORD_URL}
+                      key={d.label}
+                      href={d.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="group/item flex items-center gap-3 p-1 rounded-lg hover:bg-white/5 transition-colors"
+                      onClick={() => setIsDiscordMenuOpen(false)}
+                      className="group/item flex items-center gap-3 p-1.5 rounded-lg hover:bg-white/5 transition-colors"
                     >
-                      <span className="w-9 h-9 rounded-lg bg-[#0b111a] border border-[#1f2a3b] group-hover/item:border-[#33425c] flex items-center justify-center transition-colors">
-                        <img src={getModeIcon(id) || modeById(id)?.icon} alt="" className="w-5 h-5 object-contain transition-transform duration-200 group-hover/item:scale-110" />
+                      <span className="w-9 h-9 rounded-lg bg-[#2f5bff]/15 border border-[#2f5bff]/30 group-hover/item:bg-[#2f5bff]/25 flex items-center justify-center text-[#7c97ff] transition-colors">
+                        <DiscordIcon className="w-4 h-4 transition-transform duration-200 group-hover/item:scale-110" />
                       </span>
-                      <span className="text-sm font-semibold text-zinc-300 group-hover/item:text-white transition-colors">{modeById(id)?.label || id}</span>
+                      <span className="flex-1 text-sm font-semibold text-zinc-300 group-hover/item:text-white transition-colors">{d.label}</span>
+                      <ExternalLink className="w-3.5 h-3.5 text-zinc-500 group-hover/item:text-zinc-300 transition-colors" />
                     </a>
                   ))}
                 </div>
@@ -1620,6 +1677,149 @@ export default function Home() {
           </div>
         )}
 
+
+        {/* ===== PLAYER PROFILE ===== */}
+        {activeTab === "profile" && profilePlayer && (() => {
+          const pl = profilePlayer
+          const points = calculatePlayerPoints(pl.tiers)
+          const title = getTitleInfo(points)
+          const rank = rankedPlayers.findIndex((p) => p.id === pl.id) + 1
+          const total = rankedPlayers.length
+          const regionName = REGION_FULL[pl.region] || pl.region
+
+          const rows = Object.entries(pl.tiers || {})
+            .map(([mode, entry]) => ({ mode, ...normalizeTierEntry(entry) }))
+            .filter((r) => r.tier && r.status !== "Untested")
+            .map((r) => ({ ...r, pts: getTierPoints(r.tier) }))
+            .sort((a, b) => {
+              const ar = a.status === "Retired" ? 1 : 0
+              const br = b.status === "Retired" ? 1 : 0
+              return ar !== br ? ar - br : b.pts - a.pts
+            })
+
+          const phrases = rows.map(
+            (r) => `${r.status === "Retired" ? "retired " : ""}${r.tier.toUpperCase()} in ${MODE_FULL_NAMES[r.mode] || r.mode}`
+          )
+          const phraseText =
+            phrases.length > 1 ? `${phrases.slice(0, -1).join(", ")} and ${phrases[phrases.length - 1]}` : phrases[0] || ""
+
+          const mainRow = rows.find((r) => r.status !== "Retired") || rows[0]
+          const sameTier = mainRow
+            ? INITIAL_PLAYERS.filter((p) => {
+                if (p.id === pl.id || p.banned) return false
+                const k = Object.keys(p.tiers || {}).find((m) => m.toLowerCase() === mainRow.mode.toLowerCase())
+                if (!k) return false
+                const d = normalizeTierEntry(p.tiers[k])
+                return d.status !== "Retired" && d.status !== "Untested" && d.tier.toUpperCase() === mainRow.tier.toUpperCase()
+              }).slice(0, 8)
+            : []
+
+          return (
+            <div className="mode-fade mx-auto w-full max-w-[806px] flex flex-col gap-8 pb-4">
+              <div className="flex flex-col gap-4">
+                <button
+                  onClick={() => goTo("rankings", "overall")}
+                  className="group flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white transition cursor-pointer w-fit"
+                >
+                  <ArrowRight className="w-3.5 h-3.5 rotate-180 transition-transform group-hover:-translate-x-0.5" />
+                  {t("rankings")}
+                </button>
+
+                <section className={`${CARD} rounded-2xl p-7 flex items-center gap-6`}>
+                  <div className="w-[100px] h-[100px] shrink-0 rounded-xl bg-[#0b1018] border border-[#171f2b] overflow-hidden flex items-end justify-center">
+                    <img
+                      src={`https://visage.surgeplay.com/bust/200/${pl.skinUsername || pl.username}`}
+                      alt={pl.username}
+                      className="h-full object-contain"
+                      onError={(e) => {
+                        ;(e.target as HTMLImageElement).src = "https://visage.surgeplay.com/bust/200/MHF_Steve"
+                      }}
+                    />
+                  </div>
+                  <div className="flex flex-col gap-2 min-w-0">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <h1 className="text-[34px] leading-none font-extrabold text-white truncate">{pl.username}</h1>
+                      <span className="px-2.5 py-1 rounded-md bg-[#3b3719] text-[#f7d54a] text-xs font-bold">{title.name}</span>
+                    </div>
+                    <div className="text-[13px] text-zinc-400">
+                      #{rank} of {total.toLocaleString()} overall · {points} points · {regionName}
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <p className="text-[14px] text-zinc-300 leading-relaxed">
+                {pl.username} is a {regionName} Minecraft PvP player ranked #{rank} of {total.toLocaleString()} overall with {points} points ({title.name}){phraseText ? `: ${phraseText}.` : "."}
+              </p>
+
+              <section className={`${CARD} rounded-xl overflow-hidden`}>
+                <div className="grid grid-cols-[1.3fr_1.3fr_1fr_1.2fr_0.6fr] px-4 py-3 text-xs text-zinc-400">
+                  <span>Gamemode</span>
+                  <span>Tier</span>
+                  <span>Peak</span>
+                  <span>Since</span>
+                  <span className="text-right">Points</span>
+                </div>
+                <div className="divide-y divide-[#171f2b] border-t border-[#171f2b]">
+                  {rows.map((r) => (
+                    <div key={r.mode} className="grid grid-cols-[1.3fr_1.3fr_1fr_1.2fr_0.6fr] px-4 h-12 items-center text-sm hover:bg-white/[0.02] transition-colors">
+                      <span className="flex items-center gap-2.5 font-medium text-white">
+                        <img src={getModeIcon(r.mode) || modeById(r.mode)?.icon} alt="" className="w-4 h-4 object-contain" />
+                        {r.mode}
+                      </span>
+                      <span className="flex items-center gap-2">
+                        <span className={`px-2.5 py-1 rounded-md text-xs font-bold ${PROFILE_TIER_PILL(r.tier)}`}>{r.tier.toUpperCase()}</span>
+                        {r.status === "Retired" && <span className="text-[10px] font-semibold tracking-wider uppercase text-zinc-400">Retired</span>}
+                        {r.status === "Inactive" && <span className="text-[10px] font-semibold tracking-wider uppercase text-orange-400">Inactive</span>}
+                      </span>
+                      <span className="text-zinc-400">{r.peak || "—"}</span>
+                      <span className="text-zinc-400">{r.since || "—"}</span>
+                      <span className="text-right font-bold text-white">{r.pts}</span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {sameTier.length > 0 && mainRow && (
+                <section className="flex flex-col gap-3">
+                  <h2 className="text-lg font-bold text-white">Players in the same tier</h2>
+                  <p className="text-[14px] text-zinc-300 leading-relaxed">
+                    <b className="text-white">Also {mainRow.tier.toUpperCase()} in {mainRow.mode}: </b>
+                    {sameTier.map((p, i) => (
+                      <span key={p.id}>
+                        {i > 0 && <span className="text-zinc-500"> · </span>}
+                        <button onClick={() => openProfile(p)} className="underline underline-offset-2 text-zinc-300 hover:text-white cursor-pointer">
+                          {p.username}
+                        </button>
+                      </span>
+                    ))}
+                  </p>
+                </section>
+              )}
+
+              <section className="flex flex-col gap-3">
+                <h2 className="text-lg font-bold text-white">Learn more</h2>
+                <ul className="list-disc pl-5 marker:text-zinc-500 flex flex-col gap-2 text-[14px]">
+                  <li>
+                    <button onClick={() => scrollToSection("tier-test")} className="underline underline-offset-2 text-zinc-300 hover:text-white cursor-pointer text-left">
+                      How to Get Tier Tested on IncTiers
+                    </button>
+                  </li>
+                  <li>
+                    <button onClick={() => openInfoTab("points")} className="underline underline-offset-2 text-zinc-300 hover:text-white cursor-pointer text-left">
+                      Minecraft PvP Tiers Explained: What HT1 to LT5 Mean
+                    </button>
+                  </li>
+                  <li>
+                    <button onClick={() => openInfoTab("titles")} className="underline underline-offset-2 text-zinc-300 hover:text-white cursor-pointer text-left">
+                      IncTiers Points and Titles: How the Overall Ranking Works
+                    </button>
+                  </li>
+                </ul>
+              </section>
+            </div>
+          )
+        })()}
       </div>
 
       {/* ===== FOOTER ===== */}
