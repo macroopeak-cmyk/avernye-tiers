@@ -1,5 +1,6 @@
 "use client"
 
+import { createPortal } from "react-dom"
 import { Player, calculatePlayerPoints, INITIAL_PLAYERS, getStaffRoleBadge } from "@/lib/tiers-data"
 import { X, Trophy, ExternalLink } from "lucide-react"
 import { RankBadge, TierChip, EmptyChip, getTierItems, getTitleInfo, skinOf } from "./mc-ui"
@@ -30,7 +31,7 @@ const REGION_NAMES: Record<string, string> = {
 }
 
 export function PlayerModal({ player, isOpen = true, onClose }: PlayerModalProps) {
-  if (!isOpen || !player) return null
+  if (!isOpen || !player || typeof document === "undefined") return null
 
   const points = calculatePlayerPoints(player.tiers)
   const title = getTitleInfo(points)
@@ -45,8 +46,8 @@ export function PlayerModal({ player, isOpen = true, onClose }: PlayerModalProps
   const nameStyle = CUSTOM_NAME_GRADIENTS[player.username] || "text-[#dfe5ee]"
   const nameMc = `https://namemc.com/profile/${player.username}`
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+  return createPortal(
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       <style jsx global>{`
         @keyframes gradientMove {
           0% { background-position: 0% 50%; }
@@ -139,6 +140,7 @@ export function PlayerModal({ player, isOpen = true, onClose }: PlayerModalProps
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
