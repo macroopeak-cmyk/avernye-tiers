@@ -80,7 +80,7 @@ export function RankingTable({ players, compact = false }: RankingTableProps) {
           <div
             key={player.id}
             onClick={() => setSelectedPlayer(player)}
-            className="group relative flex items-stretch min-h-[70px] rounded-[10px] bg-[#131b28] border border-[#1a2333] hover:border-[#2b3a54] transition-colors cursor-pointer"
+            className="group relative flex items-stretch min-h-[70px] rounded-[10px] bg-[#131b28] border border-[#1a2333] hover:bg-[#1a2538] hover:border-[#2b3a54] hover:-translate-x-3 transition-all duration-200 ease-out cursor-pointer"
           >
             <RankBadge
               rank={rank}
