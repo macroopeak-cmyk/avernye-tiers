@@ -8,6 +8,7 @@ export interface TierDetails {
   tier: string
   status?: TierStatus // По умолчанию "Active"
   peak?: string       // Например, "HT1"
+  since?: string      // Например, "Apr 22, 2026" (показывается на странице профиля)
 }
 
 // Можно писать как просто "HT4", так и объект { tier: "HT1", status: "Retired", peak: "HT1" }
@@ -1036,7 +1037,7 @@ const RAW_PLAYERS: Player[] = [
 /** Приводит запись тира (строка или объект) к единому виду */
 export function normalizeTierEntry(entry: TierEntry): TierDetails & { status: TierStatus } {
   if (typeof entry === "string") return { tier: entry, status: "Active" }
-  return { tier: entry.tier, status: entry.status || "Active", peak: entry.peak }
+  return { tier: entry.tier, status: entry.status || "Active", peak: entry.peak, since: entry.since }
 }
 
 function enforceSingleHT1(players: Player[]): Player[] {
