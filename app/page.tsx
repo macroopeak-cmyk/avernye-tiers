@@ -30,7 +30,7 @@ const translations: Record<string, Record<string, string>> = {
     online: "Online",
     gamemodes: "Gamemodes",
     getTierTestedTitle: "Get tier tested",
-    getTierTestedDesc: "Tier tests happen in-game on IncorrectSMP.play.ski. Queue for a gamemode, fight one of our testers and get your tier.",
+    getTierTestedDesc: "Tier tests happen in-game on Incorrect.play.ski. Queue for a gamemode, fight one of our testers and get your tier.",
     tiersAndPoints: "Tiers and points",
     tiersAndPointsDesc: "Each gamemode ranks players in five tiers, split into High and Low. Your tiers earn points, and points decide your place on the overall leaderboard.",
     titles: "Titles",
@@ -82,7 +82,7 @@ const translations: Record<string, Record<string, string>> = {
     faq7q: "How do I look up a player's tiers?",
     faq7a: "Type the exact username into the search box at the top of the page and press Enter to open the player's profile.",
     faq8q: "What is the IncTiers server IP?",
-    faq8a: "The server IP is IncorrectSMP.play.ski. It works on Java (1.21 - 26.3) and Bedrock.",
+    faq8a: "The server IP is Incorrect.play.ski. It works on Java (1.21 - 26.3) and Bedrock.",
     faq9q: "Does IncTiers run events?",
     faq9a: "Yes. Check the Events page for upcoming tournaments, ladder nights and team clashes.",
   },
@@ -103,7 +103,7 @@ const translations: Record<string, Record<string, string>> = {
     online: "Онлайн",
     gamemodes: "Режимы",
     getTierTestedTitle: "Пройди тир-тест",
-    getTierTestedDesc: "Тир-тесты проходят прямо в игре на IncorrectSMP.play.ski. Встань в очередь на режим, сразись с одним из тестеров и получи свой тир.",
+    getTierTestedDesc: "Тир-тесты проходят прямо в игре на Incorrect.play.ski. Встань в очередь на режим, сразись с одним из тестеров и получи свой тир.",
     tiersAndPoints: "Тиры и очки",
     tiersAndPointsDesc: "В каждом режиме пять тиров, и каждый делится на High (высокий) и Low (низкий). Тиры приносят очки, а очки определяют твое место в рейтинге.",
     titles: "Титулы",
@@ -155,7 +155,7 @@ const translations: Record<string, Record<string, string>> = {
     faq7q: "Как найти тиры игрока?",
     faq7a: "Введи точный ник в поиск вверху страницы и нажми Enter — откроется профиль игрока.",
     faq8q: "Какой IP у сервера IncTiers?",
-    faq8a: "IP сервера — IncorrectSMP.play.ski. Подходит для Java (1.21 - 26.3) и Bedrock.",
+    faq8a: "IP сервера — Incorrect.play.ski. Подходит для Java (1.21 - 26.3) и Bedrock.",
     faq9q: "Проводит ли IncTiers ивенты?",
     faq9a: "Да. Загляни на страницу Ивентов: там турниры, ladder-ночи и командные бои.",
   },
@@ -176,7 +176,7 @@ const translations: Record<string, Record<string, string>> = {
     online: "En línea",
     gamemodes: "Modos de juego",
     getTierTestedTitle: "Obtener prueba de nivel",
-    getTierTestedDesc: "Las pruebas ocurren en IncorrectSMP.play.ski.",
+    getTierTestedDesc: "Las pruebas ocurren en Incorrect.play.ski.",
     tiersAndPoints: "Niveles y puntos",
     tiersAndPointsDesc: "Cada modo clasifica a los jugadores en cinco niveles.",
     titles: "Títulos",
@@ -206,7 +206,7 @@ const translations: Record<string, Record<string, string>> = {
     online: "Online",
     gamemodes: "Modos de jogo",
     getTierTestedTitle: "Fazer teste de tier",
-    getTierTestedDesc: "Testes acontecem em IncorrectSMP.play.ski.",
+    getTierTestedDesc: "Testes acontecem em Incorrect.play.ski.",
     tiersAndPoints: "Tiers e pontos",
     tiersAndPointsDesc: "Cada modo classifica em cinco tiers.",
     titles: "Títulos",
@@ -236,7 +236,7 @@ const translations: Record<string, Record<string, string>> = {
     online: "En ligne",
     gamemodes: "Modes de jeu",
     getTierTestedTitle: "Passer un test de tier",
-    getTierTestedDesc: "Les tests ont lieu sur IncorrectSMP.play.ski.",
+    getTierTestedDesc: "Les tests ont lieu sur Incorrect.play.ski.",
     tiersAndPoints: "Tiers et points",
     tiersAndPointsDesc: "Chaque mode classe les joueurs en cinq tiers.",
     titles: "Titres",
@@ -266,7 +266,7 @@ const translations: Record<string, Record<string, string>> = {
     online: "Online",
     gamemodes: "Spielmodi",
     getTierTestedTitle: "Tier-Test machen",
-    getTierTestedDesc: "Tests finden auf IncorrectSMP.play.ski statt.",
+    getTierTestedDesc: "Tests finden auf Incorrect.play.ski statt.",
     tiersAndPoints: "Tiers und Punkte",
     tiersAndPointsDesc: "Jeder Modus ordnet Spieler in fünf Tiers ein.",
     titles: "Titel",
@@ -296,7 +296,7 @@ const translations: Record<string, Record<string, string>> = {
     online: "Online",
     gamemodes: "Tryby gry",
     getTierTestedTitle: "Przetestuj swój poziom",
-    getTierTestedDesc: "Testy odbywają się na IncorrectSMP.play.ski.",
+    getTierTestedDesc: "Testy odbywają się na Incorrect.play.ski.",
     tiersAndPoints: "Poziomy i punkty",
     tiersAndPointsDesc: "Każdy tryb dzieli graczy na pięć poziomów.",
     titles: "Tytuły",
@@ -326,7 +326,7 @@ const translations: Record<string, Record<string, string>> = {
     online: "Online",
     gamemodes: "Modalità di gioco",
     getTierTestedTitle: "Ottieni un test",
-    getTierTestedDesc: "I test avvengono su IncorrectSMP.play.ski.",
+    getTierTestedDesc: "I test avvengono su Incorrect.play.ski.",
     tiersAndPoints: "Tier e punti",
     tiersAndPointsDesc: "Ogni modalità classifica in cinque tier.",
     titles: "Titoli",
@@ -356,7 +356,7 @@ const translations: Record<string, Record<string, string>> = {
     online: "Online",
     gamemodes: "Spelmodi",
     getTierTestedTitle: "Word getest",
-    getTierTestedDesc: "Tests vinden plaats op IncorrectSMP.play.ski.",
+    getTierTestedDesc: "Tests vinden plaats op Incorrect.play.ski.",
     tiersAndPoints: "Tiers en punten",
     tiersAndPointsDesc: "Elke modus rangschikt in vijf tiers.",
     titles: "Titels",
@@ -386,7 +386,7 @@ const translations: Record<string, Record<string, string>> = {
     online: "Çevrimiçi",
     gamemodes: "Oyun Modları",
     getTierTestedTitle: "Seviye testi ol",
-    getTierTestedDesc: "Testler IncorrectSMP.play.ski üzerinde yapılır.",
+    getTierTestedDesc: "Testler Incorrect.play.ski üzerinde yapılır.",
     tiersAndPoints: "Seviyeler ve Puanlar",
     tiersAndPointsDesc: "Her mod oyuncuları beş seviyeye ayırır.",
     titles: "Unvanlar",
@@ -416,7 +416,7 @@ const translations: Record<string, Record<string, string>> = {
     online: "Online",
     gamemodes: "Herní módy",
     getTierTestedTitle: "Získat tier test",
-    getTierTestedDesc: "Testy probíhají na IncorrectSMP.play.ski.",
+    getTierTestedDesc: "Testy probíhají na Incorrect.play.ski.",
     tiersAndPoints: "Tiers a body",
     tiersAndPointsDesc: "Každý mód řadí hráče do pěti tierů.",
     titles: "Tituly",
@@ -446,7 +446,7 @@ const translations: Record<string, Record<string, string>> = {
     online: "Online",
     gamemodes: "Spellägen",
     getTierTestedTitle: "Få tier-test",
-    getTierTestedDesc: "Tester sker på IncorrectSMP.play.ski.",
+    getTierTestedDesc: "Tester sker på Incorrect.play.ski.",
     tiersAndPoints: "Tiers och poäng",
     tiersAndPointsDesc: "Varje läge rankar spelare i fem tiers.",
     titles: "Titlar",
@@ -476,7 +476,7 @@ const languages = [
   { name: "Svenska", flag: "🇸🇪" },
 ]
 
-const SERVER_IP = "IncorrectSMP.play.ski"
+const SERVER_IP = "Incorrect.play.ski"
 const DISCORD_URL = "https://discord.gg/Y8e2REfz3A"
 const VERSIONS = "Java 1.21 - 26.3 · Bedrock"
 
@@ -561,6 +561,7 @@ export default function Home() {
   const [selectedPlayer, setSelectedPlayer] = useState<Player | null>(null)
   const [errorText, setErrorText] = useState<string>("")
   const [isInfoOpen, setIsInfoOpen] = useState<boolean>(false)
+  const [isModeLoading, setIsModeLoading] = useState<boolean>(false)
   const [infoTab, setInfoTab] = useState<"titles" | "points" | "test" | "kit">("titles")
   const [isDiscordMenuOpen, setIsDiscordMenuOpen] = useState<boolean>(false)
   const [copiedIp, setCopiedIp] = useState<boolean>(false)
@@ -600,6 +601,25 @@ export default function Home() {
     return () => { cancelled = true }
   }, [])
 
+  // Экран «Connecting…» при переключении кита/вкладки
+  useEffect(() => {
+    if (activeTab !== "rankings") return
+    setIsModeLoading(true)
+    const id = setTimeout(() => setIsModeLoading(false), 650)
+    return () => clearTimeout(id)
+  }, [selectedMode, activeTab])
+
+  const ModeLoader = () => (
+    <div className="mode-fade flex flex-col items-center justify-center gap-5 py-24 select-none">
+      <div className="text-[30px] font-bold tracking-wide text-[#9fb0c8]">Connecting to IncTiers</div>
+      <div className="flex items-center gap-1.5">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <span key={i} className="loader-square" style={{ animationDelay: `${i * 120}ms` }} />
+        ))}
+      </div>
+    </div>
+  )
+
   const changeLanguage = (langName: string) => {
     setCurrentLang(langName)
     localStorage.setItem("Incorrect_lang", langName)
@@ -607,7 +627,7 @@ export default function Home() {
   }
 
   // Расчет очков и ранжирование игроков
-  const sortedRawPlayers = [...INITIAL_PLAYERS].map((player) => ({
+  const sortedRawPlayers = INITIAL_PLAYERS.filter((p) => !p.banned && Object.keys(p.tiers || {}).length > 0).map((player) => ({
     ...player,
     points: calculatePlayerPoints(player.tiers),
   })).sort((a, b) => b.points - a.points)
@@ -892,6 +912,28 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#0d121a] text-white flex flex-col w-full">
+      <style jsx global>{`
+        @keyframes modeFade {
+          from { opacity: 0; transform: translateY(8px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .mode-fade { animation: modeFade 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        @keyframes loaderBlink {
+          0%, 100% { opacity: 0.25; transform: scale(0.8); }
+          40% { opacity: 1; transform: scale(1); }
+        }
+        .loader-square {
+          width: 14px;
+          height: 14px;
+          border-radius: 2px;
+          background: #fff;
+          animation: loaderBlink 1s ease-in-out infinite;
+        }
+        @keyframes tabPop {
+          from { opacity: 0.6; transform: translateY(4px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
       <div className={`${MaxW} pt-6 flex flex-col gap-10`}>
 
         {/* ===== ШАПКА ===== */}
@@ -1257,7 +1299,7 @@ export default function Home() {
                   <button
                     key={mode.id}
                     onClick={() => setSelectedMode(mode.id)}
-                    className={`w-[100px] shrink-0 flex flex-col items-center gap-1.5 pt-3 pb-2.5 rounded-t-[18px] border border-b-0 transition cursor-pointer ${
+                    className={`w-[100px] shrink-0 flex flex-col items-center gap-1.5 pt-3 pb-2.5 rounded-t-[18px] border border-b-0 transition-all duration-300 ease-out cursor-pointer ${
                       isActive
                         ? "bg-[#0f151e] border-[#171f2b] text-white border-b-2 border-b-white"
                         : "bg-[#0c1119] border-[#141b26] text-zinc-500 hover:text-zinc-300"
@@ -1278,25 +1320,35 @@ export default function Home() {
                     title={t("overallTitle")}
                     subtitle={`${rankedPlayers.length.toLocaleString()} ${t("playersRanked")}`}
                   />
-                  <RankingTable players={rankedPlayers} selectedMode={selectedMode} />
+                  {isModeLoading ? ModeLoader() : (
+                    <div key="overall" className="mode-fade">
+                      <RankingTable players={rankedPlayers} selectedMode={selectedMode} />
+                    </div>
+                  )}
                 </>
               )}
 
               {selectedMode === "LTMs" && (
                 <>
                   <CardHeader title={t("ltmTitle")} />
-                  <div className="py-8 text-center flex flex-col items-center gap-3">
+                  {isModeLoading ? ModeLoader() : (<>
+                  <div className="mode-fade py-8 text-center flex flex-col items-center gap-3">
                     <h2 className="text-xl font-bold text-white">{t("ltmComing")}</h2>
                     <p className="text-sm text-zinc-400 max-w-xl leading-relaxed">{t("ltmDesc")}</p>
                   </div>
                   <div className="h-16" />
+                  </>)}
                 </>
               )}
 
               {selectedMode !== "overall" && selectedMode !== "LTMs" && (
                 <>
                   <CardHeader title={modeById(selectedMode)?.title || selectedMode} subtitle={t("tierRange")} />
-                  <KitTier selectedKit={selectedMode} />
+                  {isModeLoading ? ModeLoader() : (
+                    <div key={selectedMode} className="mode-fade">
+                      <KitTier selectedKit={selectedMode} />
+                    </div>
+                  )}
                 </>
               )}
             </div>
