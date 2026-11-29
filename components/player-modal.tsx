@@ -44,7 +44,19 @@ export function PlayerModal({ player, isOpen = true, onClose }: PlayerModalProps
   const playerRank = sorted.findIndex((p) => p.id === player.id) + 1
 
   const nameStyle = CUSTOM_NAME_GRADIENTS[player.username] || "text-[#dfe5ee]"
-  const nameMc = `https://namemc.com/profile/${player.username}`
+  const ringClass =
+    playerRank === 1
+      ? "border-[#f0b72f] shadow-[0_0_16px_rgba(240,183,47,0.35)]"
+      : playerRank === 2
+      ? "border-[#c3d0d6] shadow-[0_0_14px_rgba(195,208,214,0.25)]"
+      : playerRank === 3
+      ? "border-[#cd7f32] shadow-[0_0_14px_rgba(205,127,50,0.3)]"
+      : "border-[#202a3c]"
+
+  const openProfile = () => {
+    onClose()
+    window.dispatchEvent(new CustomEvent("inctiers:view-profile", { detail: player.username }))
+  }
 
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
@@ -68,7 +80,7 @@ export function PlayerModal({ player, isOpen = true, onClose }: PlayerModalProps
         </button>
 
         {/* Аватар */}
-        <div className="relative w-[100px] h-[100px] min-h-[100px] rounded-full bg-[#1a2232] border-2 border-[#e8b830] overflow-hidden flex items-end justify-center">
+        <div className={`relative w-[100px] h-[100px] min-h-[100px] rounded-full bg-[#1a2232] border-2 ${ringClass} overflow-hidden flex items-end justify-center`}>
           <img
             src={skinOf(player, 120)}
             alt={player.username}
@@ -103,15 +115,13 @@ export function PlayerModal({ player, isOpen = true, onClose }: PlayerModalProps
             <span>NameMC</span>
             <ExternalLink className="w-3 h-3 text-zinc-400" />
           </a>
-          <a
-            href={nameMc}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#1b2435] hover:bg-[#243049] transition text-xs font-medium text-zinc-300"
+          <button
+            onClick={openProfile}
+            className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#1b2435] hover:bg-[#243049] transition text-xs font-medium text-zinc-300 cursor-pointer"
           >
             <span>View full profile</span>
             <ExternalLink className="w-3 h-3 text-zinc-400" />
-          </a>
+          </button>
         </div>
 
         {/* POSITION */}
