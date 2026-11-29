@@ -99,7 +99,7 @@ export function TierChip({ item, pillAlways = false }: { item: TierItem; pillAlw
       </div>
       <span
         className={`text-[11px] font-extrabold leading-none tracking-tight ${
-          retired || pillAlways ? `px-1.5 py-[3px] rounded-full ${p.pill}` : p.text
+          retired || pillAlways ? `px-1.5 py-[3px] rounded-full ${p.pill}` : `px-1.5 py-[3px] rounded-full bg-black/30 ${p.text}`
         }`}
       >
         {label}
@@ -147,10 +147,25 @@ export function RankBadge({
 
   return (
     <div
-      className={`relative shrink-0 self-stretch ${radius} ${bg} ${width} flex items-center`}
+      className={`relative shrink-0 self-stretch overflow-hidden ${radius} ${bg} ${width} flex items-center`}
       style={{ clipPath: "polygon(0 0, 100% 0, 93% 100%, 0 100%)" }}
     >
-      <span className={`pl-4 ${num} font-black italic text-white leading-none drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]`}>
+      <style jsx global>{`
+        @keyframes badgeShine {
+          0% { transform: translateX(-160%) skewX(-20deg); }
+          55%, 100% { transform: translateX(420%) skewX(-20deg); }
+        }
+        .badge-shine { animation: badgeShine 3s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+      `}</style>
+      {rank <= 3 && (
+        <div className="absolute inset-0 pointer-events-none z-[1]">
+          <div
+            className="badge-shine absolute -inset-y-2 w-10 bg-gradient-to-r from-transparent via-white/55 to-transparent"
+            style={{ animationDelay: `${(rank - 1) * 0.5}s` }}
+          />
+        </div>
+      )}
+      <span className={`relative z-[2] pl-4 ${num} font-black italic text-white leading-none drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]`}>
         {rank}.
       </span>
       {skinUrl && (
