@@ -24,7 +24,7 @@ export function RankingTable({ players, compact = false }: RankingTableProps) {
             <span>Player</span>
           </div>
           <span className="w-[66px] text-center">Region</span>
-          <span className="w-[352px] text-center">Tiers</span>
+          <span className="w-[410px] text-center">Tiers</span>
         </div>
       )}
 
@@ -104,7 +104,7 @@ export function RankingTable({ players, compact = false }: RankingTableProps) {
               </span>
             </div>
 
-            <div className="hidden md:flex items-center justify-center gap-1.5 w-[352px] shrink-0 px-3 bg-[#101824] rounded-r-[10px]">
+            <div className="hidden md:flex items-center justify-center gap-1 w-[410px] shrink-0 px-3 bg-[#101824] rounded-r-[10px]">
               {items.map((item) => (
                 <TierChip key={item.mode} item={item} />
               ))}
