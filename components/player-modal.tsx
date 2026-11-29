@@ -2,7 +2,9 @@
 
 import { Player, calculatePlayerPoints, INITIAL_PLAYERS, getStaffRoleBadge } from "@/lib/tiers-data"
 import { X, Trophy, ExternalLink } from "lucide-react"
-import { RankBadge, TierChip, getTierItems, getTitleInfo, skinOf } from "./mc-ui"
+import { RankBadge, TierChip, EmptyChip, getTierItems, getTitleInfo, skinOf } from "./mc-ui"
+
+const CORE_MODES = ["Vanilla", "UHC", "Pot", "NethOP", "SMP", "Sword", "Axe", "Mace"]
 
 interface PlayerModalProps {
   player: Player | null
@@ -24,6 +26,7 @@ const REGION_NAMES: Record<string, string> = {
   CIS: "CIS",
   AS: "Asia",
   ME: "Middle East",
+  AU: "Australia",
 }
 
 export function PlayerModal({ player, isOpen = true, onClose }: PlayerModalProps) {
@@ -33,6 +36,8 @@ export function PlayerModal({ player, isOpen = true, onClose }: PlayerModalProps
   const title = getTitleInfo(points)
   const roleBadge = getStaffRoleBadge(player.staffRole)
   const items = getTierItems(player.tiers)
+  const present = new Set(items.map((i) => i.mode.toLowerCase()))
+  const missingModes = CORE_MODES.filter((m) => !present.has(m.toLowerCase()))
 
   const sorted = [...INITIAL_PLAYERS].sort((a, b) => calculatePlayerPoints(b.tiers) - calculatePlayerPoints(a.tiers))
   const playerRank = sorted.findIndex((p) => p.id === player.id) + 1
@@ -126,9 +131,11 @@ export function PlayerModal({ player, isOpen = true, onClose }: PlayerModalProps
           <div className="text-[17px] text-[#9aa6b8] font-medium mb-2">TIERS</div>
           <div className="rounded-[10px] bg-[#0e1520] border border-[#1a2333] px-3 pt-4 pb-3 flex flex-wrap gap-x-2 gap-y-4">
             {items.map((item) => (
-              <TierChip key={item.mode} item={item} />
+              <TierChip key={item.mode} item={item} pillAlways />
             ))}
-            {items.length === 0 && <span className="text-sm text-zinc-500">No tiers yet</span>}
+            {missingModes.map((m) => (
+              <EmptyChip key={`empty-${m}`} />
+            ))}
           </div>
         </div>
       </div>
