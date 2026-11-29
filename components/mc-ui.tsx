@@ -10,7 +10,7 @@ export function tierPalette(tier: string) {
   if (t.includes("1")) return { text: "text-[#f5c542]", ring: "border-[#f5c542]/70", pill: "bg-[#4d3d14] text-[#f5c542]" }
   if (t.includes("2")) return { text: "text-[#dbe2ec]", ring: "border-[#cbd5e1]/60", pill: "bg-[#3a4352] text-[#e2e8f0]" }
   if (t.includes("3")) return { text: "text-[#e0883a]", ring: "border-[#e0883a]/70", pill: "bg-[#4a2c16] text-[#e0883a]" }
-  if (t.includes("4")) return { text: "text-[#9aa7ba]", ring: "border-[#64748b]/60", pill: "bg-[#2a3341] text-[#9aa7ba]" }
+  if (t.includes("4")) return { text: "text-[#9aa7ba]", ring: "border-[#64748b]/60", pill: "bg-[#2c2a47] text-[#9a95d1]" }
   return { text: "text-[#728096]", ring: "border-[#475569]/60", pill: "bg-[#222a37] text-[#728096]" }
 }
 
@@ -20,6 +20,7 @@ export function regionStyle(region?: string) {
     case "EU": return { box: "bg-[#14391f] text-[#4ade80]", border: "border-l-[#22c55e]", tag: "bg-[#22c55e]/25 text-[#4ade80]" }
     case "AS": return { box: "bg-[#35214f] text-[#c084fc]", border: "border-l-[#a855f7]", tag: "bg-[#a855f7]/25 text-[#c084fc]" }
     case "CIS": return { box: "bg-[#12344a] text-[#38bdf8]", border: "border-l-[#0ea5e9]", tag: "bg-[#0ea5e9]/25 text-[#38bdf8]" }
+    case "AU": return { box: "bg-[#12403a] text-[#2dd4bf]", border: "border-l-[#14b8a6]", tag: "bg-[#14b8a6]/25 text-[#2dd4bf]" }
     case "ME": return { box: "bg-[#4a3512] text-[#fbbf24]", border: "border-l-[#f59e0b]", tag: "bg-[#f59e0b]/25 text-[#fbbf24]" }
     default: return { box: "bg-[#222a37] text-[#9aa7ba]", border: "border-l-[#475569]", tag: "bg-[#475569]/30 text-[#9aa7ba]" }
   }
@@ -67,7 +68,7 @@ export function skinOf(p: Player, size = 100) {
 
 /* ---------- Кружок режима + тир ---------- */
 
-export function TierChip({ item }: { item: TierItem }) {
+export function TierChip({ item, pillAlways = false }: { item: TierItem; pillAlways?: boolean }) {
   const { mode, tier, status, peak, points } = item
   const retired = status === "Retired"
   const p = tierPalette(tier)
@@ -98,11 +99,21 @@ export function TierChip({ item }: { item: TierItem }) {
       </div>
       <span
         className={`text-[11px] font-extrabold leading-none tracking-tight ${
-          retired ? `px-1.5 py-[3px] rounded-full ${p.pill}` : p.text
+          retired || pillAlways ? `px-1.5 py-[3px] rounded-full ${p.pill}` : p.text
         }`}
       >
         {label}
       </span>
+    </div>
+  )
+}
+
+/** Пустой слот режима (игрок не тестировался) */
+export function EmptyChip() {
+  return (
+    <div className="flex flex-col items-center gap-1 w-[38px] shrink-0">
+      <div className="w-[28px] h-[28px] rounded-full border border-dashed border-[#2a3446] bg-[#0b111a]/60" />
+      <span className="text-[11px] font-extrabold leading-none px-1.5 py-[3px] rounded-full bg-[#1a2231] text-[#5d6a80]">-</span>
     </div>
   )
 }
@@ -114,11 +125,13 @@ export function RankBadge({
   skinUrl,
   onSkinError,
   size = "md",
+  radius = "rounded-l-[10px]",
 }: {
   rank: number
   skinUrl?: string
   onSkinError?: () => void
   size?: "md" | "sm" | "xs"
+  radius?: string
 }) {
   const bg =
     rank === 1
@@ -134,7 +147,7 @@ export function RankBadge({
 
   return (
     <div
-      className={`relative shrink-0 self-stretch rounded-l-[10px] ${bg} ${width} flex items-center`}
+      className={`relative shrink-0 self-stretch ${radius} ${bg} ${width} flex items-center`}
       style={{ clipPath: "polygon(0 0, 100% 0, 93% 100%, 0 100%)" }}
     >
       <span className={`pl-4 ${num} font-black italic text-white leading-none drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]`}>
