@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, KeyboardEvent, ReactNode } from "react"
+import { useState, useEffect, KeyboardEvent, ReactNode, ComponentType } from "react"
 import { INITIAL_PLAYERS, calculatePlayerPoints, getPlayerTitle, RankedPlayer, Player } from "@/lib/tiers-data"
 import { RankingTable } from "@/components/ranking-table"
 import KitTier from "@/components/kit-tier"
@@ -554,6 +554,21 @@ function DiscordIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   )
 }
 
+function FlagIcon({ flag, className = "w-5 h-[15px]" }: { flag: string; className?: string }) {
+  const [failed, setFailed] = useState(false)
+  const cps = Array.from(flag).map((c) => c.codePointAt(0) || 0)
+  const code = cps.length === 2 ? String.fromCharCode(...cps.map((c) => c - 0x1f1e6 + 97)) : ""
+  if (!code || failed) return <span>{flag}</span>
+  return (
+    <img
+      src={`https://flagcdn.com/w40/${code}.png`}
+      alt={code}
+      className={`${className} rounded-[2px] object-cover`}
+      onError={() => setFailed(true)}
+    />
+  )
+}
+
 export default function Home() {
   const [activeTab, setActiveTab] = useState<TabId>("rankings")
   const [selectedMode, setSelectedMode] = useState<string>("overall")
@@ -757,7 +772,7 @@ export default function Home() {
     return (
       <>
         <div className="fixed inset-0 z-40" onClick={() => setIsInfoOpen(false)} />
-        <div className="absolute right-0 top-full mt-2 w-[300px] z-50 bg-[#0b1019] border border-[#1a2332] rounded-2xl p-2 shadow-2xl">
+        <div className="drop-in absolute right-0 top-full mt-2 w-[300px] z-50 bg-[#0b1019] border border-[#1a2332] rounded-2xl p-2 shadow-2xl">
           <div className="grid grid-cols-4 gap-1 bg-[#121926] rounded-xl p-1">
             {INFO_TABS.map((tab) => (
               <button
@@ -908,16 +923,45 @@ export default function Home() {
     )
   }
 
-  const MaxW = "mx-auto w-full max-w-[1280px] px-[30px]"
+  const navItem = (
+    key: string,
+    Icon: ComponentType<{ className?: string }>,
+    label: string,
+    active: boolean,
+    onClick: () => void
+  ) => (
+    <button
+      key={key}
+      onClick={onClick}
+      className={`group relative flex items-center gap-2 px-3 py-2 rounded-xl transition-all duration-200 cursor-pointer active:scale-95 hover:bg-white/5 ${
+        active ? "text-white" : "text-zinc-400 hover:text-white"
+      }`}
+    >
+      <Icon className="w-[18px] h-[18px] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-110" />
+      <span>{label}</span>
+      <span
+        className={`absolute left-3 right-3 -bottom-0.5 h-0.5 rounded-full bg-white origin-center transition-transform duration-300 ${
+          active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+        }`}
+      />
+    </button>
+  )
+
+  const MaxW = "mx-auto w-full max-w-[1600px] px-[30px]"
 
   return (
     <main className="min-h-screen bg-[#0d121a] text-white flex flex-col w-full">
       <style jsx global>{`
         @keyframes modeFade {
           from { opacity: 0; transform: translateY(8px); }
-          to { opacity: 1; transform: translateY(0); }
+          to { opacity: 1; transform: none; }
         }
         .mode-fade { animation: modeFade 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        @keyframes dropIn {
+          from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+          to { opacity: 1; transform: none; }
+        }
+        .drop-in { animation: dropIn 0.18s ease-out both; transform-origin: top; }
         @keyframes loaderBlink {
           0%, 100% { opacity: 0.25; transform: scale(0.8); }
           40% { opacity: 1; transform: scale(1); }
@@ -943,77 +987,55 @@ export default function Home() {
           </button>
 
           <nav className="hidden md:flex items-center gap-1 text-sm font-medium">
-            <button
-              onClick={() => goTo("home")}
-              className={`flex items-center gap-2 px-3 py-2 rounded-xl transition cursor-pointer ${activeTab === "home" ? "text-white" : "text-zinc-400 hover:text-white"}`}
-            >
-              <HomeIcon className="w-[18px] h-[18px]" />
-              <span>{t("home")}</span>
-            </button>
-            <button
-              onClick={() => goTo("rankings")}
-              className={`flex items-center gap-2 px-3 py-2 rounded-xl transition cursor-pointer ${activeTab === "rankings" ? "text-white" : "text-zinc-400 hover:text-white"}`}
-            >
-              <Trophy className="w-[18px] h-[18px]" />
-              <span>{t("rankings")}</span>
-            </button>
+            {navItem("home", HomeIcon, t("home"), activeTab === "home", () => goTo("home"))}
+            {navItem("rankings", Trophy, t("rankings"), activeTab === "rankings", () => goTo("rankings"))}
 
             <div className="relative">
               <button
                 onClick={() => setIsDiscordMenuOpen(!isDiscordMenuOpen)}
-                className="flex items-center gap-2 px-3 py-2 rounded-xl text-zinc-400 hover:text-white transition cursor-pointer"
+                className={`group relative flex items-center gap-2 px-3 py-2 rounded-xl transition-all duration-200 cursor-pointer active:scale-95 hover:bg-white/5 ${
+                  isDiscordMenuOpen ? "text-white bg-white/5" : "text-zinc-400 hover:text-white"
+                }`}
               >
-                <Gamepad2 className="w-[18px] h-[18px]" />
+                <Gamepad2 className="w-[18px] h-[18px] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-110" />
                 <span>{t("discords")}</span>
-                <ChevronDown className="w-3.5 h-3.5" />
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${isDiscordMenuOpen ? "rotate-180" : ""}`} />
               </button>
               {isDiscordMenuOpen && (
-                <div className="absolute left-0 top-full mt-2 w-[404px] bg-[#0f1620] border border-[#1a2332] rounded-xl shadow-2xl z-50 p-3 grid grid-cols-2 gap-x-4 gap-y-2 text-left">
+                <div className="drop-in absolute left-0 top-full mt-2 w-[404px] bg-[#0f1620] border border-[#1a2332] rounded-xl shadow-2xl z-50 p-3 grid grid-cols-2 gap-x-4 gap-y-2 text-left">
                   {GAMEMODE_IDS.map((id) => (
                     <a
                       key={id}
                       href={DISCORD_URL}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-3 p-1 rounded-lg hover:bg-white/5 transition"
+                      className="group/item flex items-center gap-3 p-1 rounded-lg hover:bg-white/5 transition-colors"
                     >
-                      <span className="w-9 h-9 rounded-lg bg-[#0b111a] border border-[#1f2a3b] flex items-center justify-center">
-                        <img src={getModeIcon(id) || modeById(id)?.icon} alt="" className="w-5 h-5 object-contain" />
+                      <span className="w-9 h-9 rounded-lg bg-[#0b111a] border border-[#1f2a3b] group-hover/item:border-[#33425c] flex items-center justify-center transition-colors">
+                        <img src={getModeIcon(id) || modeById(id)?.icon} alt="" className="w-5 h-5 object-contain transition-transform duration-200 group-hover/item:scale-110" />
                       </span>
-                      <span className="text-sm font-semibold text-zinc-300">{modeById(id)?.label || id}</span>
+                      <span className="text-sm font-semibold text-zinc-300 group-hover/item:text-white transition-colors">{modeById(id)?.label || id}</span>
                     </a>
                   ))}
                 </div>
               )}
             </div>
 
-            <button
-              onClick={() => goTo("server-ip")}
-              className={`flex items-center gap-2 px-3 py-2 rounded-xl transition cursor-pointer ${activeTab === "server-ip" ? "text-white" : "text-zinc-400 hover:text-white"}`}
-            >
-              <Server className="w-[18px] h-[18px]" />
-              <span>{t("serverIp")}</span>
-            </button>
-            <button
-              onClick={() => goTo("events")}
-              className={`flex items-center gap-2 px-3 py-2 rounded-xl transition cursor-pointer ${activeTab === "events" ? "text-white" : "text-zinc-400 hover:text-white"}`}
-            >
-              <Calendar className="w-[18px] h-[18px]" />
-              <span>{t("events")}</span>
-            </button>
+            {navItem("server-ip", Server, t("serverIp"), activeTab === "server-ip", () => goTo("server-ip"))}
+            {navItem("events", Calendar, t("events"), activeTab === "events", () => goTo("events"))}
           </nav>
 
           <div className="flex items-center justify-end gap-3">
             <div className="relative">
               <button
                 onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
-                className="text-lg leading-none cursor-pointer hover:scale-110 transition"
+                className="flex items-center leading-none cursor-pointer hover:scale-110 active:scale-95 transition-transform duration-200"
                 aria-label="Language"
               >
-                {activeLangFlag}
+                <FlagIcon flag={activeLangFlag} />
               </button>
               {isLangMenuOpen && (
-                <div className="absolute right-0 top-full mt-3 w-72 bg-[#0f141c] border border-[#171f2b] rounded-2xl shadow-2xl overflow-hidden z-50 p-3 grid grid-cols-2 gap-1.5">
+                <div className="drop-in absolute right-0 top-full mt-3 w-72 bg-[#0f141c] border border-[#171f2b] rounded-2xl shadow-2xl overflow-hidden z-50 p-3 grid grid-cols-2 gap-1.5">
                   <div className="col-span-2 text-[10px] font-bold text-zinc-500 uppercase px-2 pb-1 tracking-wider">
                     Язык / Language
                   </div>
@@ -1028,7 +1050,7 @@ export default function Home() {
                         }`}
                       >
                         <div className="flex items-center gap-2">
-                          <span className="text-base">{lang.flag}</span>
+                          <FlagIcon flag={lang.flag} />
                           <span>{lang.name}</span>
                         </div>
                         {isSelected && <Check className="w-3.5 h-3.5 text-amber-400" />}
