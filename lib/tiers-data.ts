@@ -144,13 +144,12 @@ const RAW_PLAYERS: Player[] = [
     id: 71,
     username: "Kylaz",
     region: "EU",
-    staffRole: "Tester",
-    tiers: { 
-      Sword: { tier: "HT4", status: "Active", peak: "HT1" }, 
-      NethPot: { tier: "LT3", status: "Active", peak: "HT1" }, 
-      NethOP: { tier: "HT4", status: "Active", peak: "HT1" },
-      Pot: { tier: "HT4", status: "Active", peak: "HT1" },
-      Vanilla: "LT3" 
+    staffRole: "Moder",
+    tiers: {
+      Sword: { tier: "HT2", status: "Retired" },
+      NethOP: { tier: "LT2", status: "Retired" },
+      NethPot: { tier: "LT2", status: "Retired" },
+      Pot: { tier: "HT3", status: "Active" },
     },
   },
 {
