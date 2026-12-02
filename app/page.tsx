@@ -86,6 +86,37 @@ const translations: Record<string, Record<string, string>> = {
     faq8a: "The server IP is Incorrect.play.ski. It works on Java (1.21 - 26.3) and Bedrock.",
     faq9q: "Does IncTiers run events?",
     faq9a: "Yes. Check the Events page for upcoming tournaments, ladder nights and team clashes.",
+    sipEyebrow: "MINECRAFT SERVER",
+    sipTitle: "IncTiers Server IP",
+    sipDesc1: "The IncTiers Minecraft server IP is ",
+    sipDesc2: ". Java players can join on any version from 1.21 - 26.3, and Bedrock players can join on port 19132.",
+    sipStatus: "SERVER STATUS",
+    sipTierTests: "TIER TESTS",
+    sipPort: "Port",
+    sipHowTo: "How to join the IncTiers server",
+    sipJ1: "Open Minecraft: Java Edition (any version from 1.21 - 26.3).",
+    sipJ2: "Click Multiplayer, then Add Server.",
+    sipJ3a: "Enter ",
+    sipJ3b: " as the Server Address and click Done.",
+    sipJ4: "Select IncTiers in the server list and click Join Server.",
+    sipB1: "Open Minecraft: Bedrock Edition and go to Play, then Servers.",
+    sipB2: "Scroll down and tap Add Server.",
+    sipB3a: "Enter ",
+    sipB3b: " as the Server Address and ",
+    sipB3c: " as the Port.",
+    sipB4: "Save, then tap IncTiers in your server list to join.",
+    sipQuestions: "Server questions",
+    sipQ1: "What is the IncTiers server IP?",
+    sipA1: "The server IP is {ip}. Java Edition uses the default port 25565, so you don't need to add a port. On Bedrock Edition, use port 19132.",
+    sipQ2: "Which Minecraft versions can join?",
+    sipA2: "Java Edition players can join on any version from 1.21 - 26.3. Bedrock players should use an up-to-date version of Bedrock Edition.",
+    sipQ3: "Can I join from Bedrock Edition?",
+    sipA3: "Yes. Bedrock players on Windows, phones and tablets can join at {ip} on port 19132, and they don't need a Java account.",
+    sipQ4: "Can I join on Xbox, PlayStation or Switch?",
+    sipA4: "Consoles don't let you add custom servers directly, so the easiest way to play on Bedrock is from Windows, a phone or a tablet.",
+    sipQ5: "Why can't I connect?",
+    sipA5: "Check that you typed {ip} correctly and, on Bedrock, that the port is 19132. If the status on this page shows the server as offline, try again later.",
+    sipExplore: "Explore the rankings",
   },
   Русский: {
     home: "Главная",
@@ -159,6 +190,37 @@ const translations: Record<string, Record<string, string>> = {
     faq8a: "IP сервера — Incorrect.play.ski. Подходит для Java (1.21 - 26.3) и Bedrock.",
     faq9q: "Проводит ли IncTiers ивенты?",
     faq9a: "Да. Загляни на страницу Ивентов: там турниры, ladder-ночи и командные бои.",
+    sipEyebrow: "СЕРВЕР MINECRAFT",
+    sipTitle: "IP сервера IncTiers",
+    sipDesc1: "IP Minecraft-сервера IncTiers — ",
+    sipDesc2: ". Игроки Java могут зайти на любой версии от 1.21 до 26.3, а игроки Bedrock — через порт 19132.",
+    sipStatus: "СТАТУС СЕРВЕРА",
+    sipTierTests: "ТИР-ТЕСТЫ",
+    sipPort: "Порт",
+    sipHowTo: "Как зайти на сервер IncTiers",
+    sipJ1: "Открой Minecraft: Java Edition (любая версия от 1.21 до 26.3).",
+    sipJ2: "Нажми «Сетевая игра», затем «Добавить сервер».",
+    sipJ3a: "Введи ",
+    sipJ3b: " в поле «Адрес сервера» и нажми «Готово».",
+    sipJ4: "Выбери IncTiers в списке серверов и нажми «Подключиться».",
+    sipB1: "Открой Minecraft: Bedrock Edition и перейди в «Играть» → «Серверы».",
+    sipB2: "Прокрути вниз и нажми «Добавить сервер».",
+    sipB3a: "Введи ",
+    sipB3b: " в поле адреса сервера и ",
+    sipB3c: " в поле порта.",
+    sipB4: "Сохрани и нажми на IncTiers в списке серверов, чтобы зайти.",
+    sipQuestions: "Вопросы о сервере",
+    sipQ1: "Какой IP у сервера IncTiers?",
+    sipA1: "IP сервера — {ip}. В Java Edition используется стандартный порт 25565, поэтому порт добавлять не нужно. В Bedrock Edition используй порт 19132.",
+    sipQ2: "Какие версии Minecraft поддерживаются?",
+    sipA2: "Игроки Java Edition могут зайти на любой версии от 1.21 до 26.3. Игрокам Bedrock лучше использовать актуальную версию Bedrock Edition.",
+    sipQ3: "Можно ли зайти с Bedrock Edition?",
+    sipA3: "Да. Игроки Bedrock на Windows, телефонах и планшетах могут зайти на {ip} через порт 19132, аккаунт Java не нужен.",
+    sipQ4: "Можно ли зайти с Xbox, PlayStation или Switch?",
+    sipA4: "На консолях нельзя добавлять свои серверы напрямую, поэтому проще всего играть на Bedrock с Windows, телефона или планшета.",
+    sipQ5: "Почему не получается подключиться?",
+    sipA5: "Проверь, что правильно ввёл {ip}, а на Bedrock — что порт 19132. Если статус на этой странице показывает «Оффлайн», попробуй позже.",
+    sipExplore: "Перейти к рейтингам",
   },
   Español: {
     home: "Inicio",
@@ -189,6 +251,37 @@ const translations: Record<string, Record<string, string>> = {
     bedrockEdition: "EDICIÓN BEDROCK",
     copied: "¡Copiado!",
     copyIp: "Copiar IP",
+    sipEyebrow: "SERVIDOR DE MINECRAFT",
+    sipTitle: "IP del servidor de IncTiers",
+    sipDesc1: "La IP del servidor de Minecraft de IncTiers es ",
+    sipDesc2: ". Los jugadores de Java pueden entrar con cualquier versión de la 1.21 a la 26.3, y los de Bedrock por el puerto 19132.",
+    sipStatus: "ESTADO DEL SERVIDOR",
+    sipTierTests: "PRUEBAS DE NIVEL",
+    sipPort: "Puerto",
+    sipHowTo: "Cómo entrar al servidor de IncTiers",
+    sipJ1: "Abre Minecraft: Java Edition (cualquier versión de la 1.21 a la 26.3).",
+    sipJ2: "Haz clic en Multijugador y luego en Añadir servidor.",
+    sipJ3a: "Introduce ",
+    sipJ3b: " como dirección del servidor y haz clic en Listo.",
+    sipJ4: "Selecciona IncTiers en la lista de servidores y haz clic en Unirse al servidor.",
+    sipB1: "Abre Minecraft: Bedrock Edition y ve a Jugar y luego a Servidores.",
+    sipB2: "Desplázate hacia abajo y toca Añadir servidor.",
+    sipB3a: "Introduce ",
+    sipB3b: " como dirección del servidor y ",
+    sipB3c: " como puerto.",
+    sipB4: "Guarda y toca IncTiers en tu lista de servidores para entrar.",
+    sipQuestions: "Preguntas sobre el servidor",
+    sipQ1: "¿Cuál es la IP del servidor de IncTiers?",
+    sipA1: "La IP del servidor es {ip}. Java Edition usa el puerto 25565 por defecto, así que no necesitas añadir un puerto. En Bedrock Edition, usa el puerto 19132.",
+    sipQ2: "¿Qué versiones de Minecraft pueden entrar?",
+    sipA2: "Los jugadores de Java Edition pueden entrar con cualquier versión de la 1.21 a la 26.3. Los de Bedrock deben usar una versión actualizada de Bedrock Edition.",
+    sipQ3: "¿Puedo entrar desde Bedrock Edition?",
+    sipA3: "Sí. Los jugadores de Bedrock en Windows, móviles y tabletas pueden entrar en {ip} por el puerto 19132 y no necesitan una cuenta de Java.",
+    sipQ4: "¿Puedo entrar desde Xbox, PlayStation o Switch?",
+    sipA4: "Las consolas no permiten añadir servidores personalizados directamente, así que lo más fácil es jugar en Bedrock desde Windows, un móvil o una tableta.",
+    sipQ5: "¿Por qué no puedo conectarme?",
+    sipA5: "Comprueba que escribiste {ip} correctamente y, en Bedrock, que el puerto es 19132. Si el estado de esta página muestra el servidor como desconectado, inténtalo más tarde.",
+    sipExplore: "Explorar la clasificación",
   },
   Português: {
     home: "Início",
@@ -219,6 +312,37 @@ const translations: Record<string, Record<string, string>> = {
     bedrockEdition: "EDIÇÃO BEDROCK",
     copied: "Copiado!",
     copyIp: "Copiar IP",
+    sipEyebrow: "SERVIDOR DE MINECRAFT",
+    sipTitle: "IP do servidor IncTiers",
+    sipDesc1: "O IP do servidor de Minecraft do IncTiers é ",
+    sipDesc2: ". Jogadores de Java podem entrar em qualquer versão de 1.21 a 26.3, e jogadores de Bedrock pela porta 19132.",
+    sipStatus: "STATUS DO SERVIDOR",
+    sipTierTests: "TESTES DE TIER",
+    sipPort: "Porta",
+    sipHowTo: "Como entrar no servidor IncTiers",
+    sipJ1: "Abra o Minecraft: Java Edition (qualquer versão de 1.21 a 26.3).",
+    sipJ2: "Clique em Multijogador e depois em Adicionar servidor.",
+    sipJ3a: "Digite ",
+    sipJ3b: " como endereço do servidor e clique em Concluído.",
+    sipJ4: "Selecione IncTiers na lista de servidores e clique em Entrar no servidor.",
+    sipB1: "Abra o Minecraft: Bedrock Edition e vá em Jogar e depois em Servidores.",
+    sipB2: "Role para baixo e toque em Adicionar servidor.",
+    sipB3a: "Digite ",
+    sipB3b: " como endereço do servidor e ",
+    sipB3c: " como porta.",
+    sipB4: "Salve e toque em IncTiers na sua lista de servidores para entrar.",
+    sipQuestions: "Perguntas sobre o servidor",
+    sipQ1: "Qual é o IP do servidor IncTiers?",
+    sipA1: "O IP do servidor é {ip}. O Java Edition usa a porta padrão 25565, então você não precisa adicionar uma porta. No Bedrock Edition, use a porta 19132.",
+    sipQ2: "Quais versões do Minecraft podem entrar?",
+    sipA2: "Jogadores de Java Edition podem entrar em qualquer versão de 1.21 a 26.3. Jogadores de Bedrock devem usar uma versão atualizada do Bedrock Edition.",
+    sipQ3: "Posso entrar pelo Bedrock Edition?",
+    sipA3: "Sim. Jogadores de Bedrock no Windows, celulares e tablets podem entrar em {ip} pela porta 19132, sem precisar de conta Java.",
+    sipQ4: "Posso entrar pelo Xbox, PlayStation ou Switch?",
+    sipA4: "Os consoles não permitem adicionar servidores personalizados diretamente, então o jeito mais fácil de jogar no Bedrock é pelo Windows, celular ou tablet.",
+    sipQ5: "Por que não consigo conectar?",
+    sipA5: "Verifique se digitou {ip} corretamente e, no Bedrock, se a porta é 19132. Se o status nesta página mostrar o servidor como offline, tente novamente mais tarde.",
+    sipExplore: "Explorar os rankings",
   },
   Français: {
     home: "Accueil",
@@ -249,6 +373,37 @@ const translations: Record<string, Record<string, string>> = {
     bedrockEdition: "ÉDITION BEDROCK",
     copied: "Copié !",
     copyIp: "Copier l'IP",
+    sipEyebrow: "SERVEUR MINECRAFT",
+    sipTitle: "IP du serveur IncTiers",
+    sipDesc1: "L'IP du serveur Minecraft IncTiers est ",
+    sipDesc2: ". Les joueurs Java peuvent se connecter avec n'importe quelle version de 1.21 à 26.3, et les joueurs Bedrock via le port 19132.",
+    sipStatus: "STATUT DU SERVEUR",
+    sipTierTests: "TESTS DE TIER",
+    sipPort: "Port",
+    sipHowTo: "Comment rejoindre le serveur IncTiers",
+    sipJ1: "Ouvre Minecraft : Java Edition (n'importe quelle version de 1.21 à 26.3).",
+    sipJ2: "Clique sur Multijoueur, puis sur Ajouter un serveur.",
+    sipJ3a: "Saisis ",
+    sipJ3b: " comme adresse du serveur et clique sur Terminé.",
+    sipJ4: "Sélectionne IncTiers dans la liste des serveurs et clique sur Rejoindre le serveur.",
+    sipB1: "Ouvre Minecraft : Bedrock Edition et va dans Jouer, puis Serveurs.",
+    sipB2: "Fais défiler vers le bas et appuie sur Ajouter un serveur.",
+    sipB3a: "Saisis ",
+    sipB3b: " comme adresse du serveur et ",
+    sipB3c: " comme port.",
+    sipB4: "Enregistre, puis appuie sur IncTiers dans ta liste de serveurs pour rejoindre.",
+    sipQuestions: "Questions sur le serveur",
+    sipQ1: "Quelle est l'IP du serveur IncTiers ?",
+    sipA1: "L'IP du serveur est {ip}. Java Edition utilise le port par défaut 25565, tu n'as donc pas besoin d'ajouter de port. Sur Bedrock Edition, utilise le port 19132.",
+    sipQ2: "Quelles versions de Minecraft peuvent se connecter ?",
+    sipA2: "Les joueurs Java Edition peuvent se connecter avec n'importe quelle version de 1.21 à 26.3. Les joueurs Bedrock doivent utiliser une version à jour de Bedrock Edition.",
+    sipQ3: "Puis-je me connecter depuis Bedrock Edition ?",
+    sipA3: "Oui. Les joueurs Bedrock sur Windows, téléphone et tablette peuvent rejoindre {ip} sur le port 19132, sans compte Java.",
+    sipQ4: "Puis-je me connecter depuis Xbox, PlayStation ou Switch ?",
+    sipA4: "Les consoles ne permettent pas d'ajouter des serveurs personnalisés directement ; le plus simple est de jouer sur Bedrock depuis Windows, un téléphone ou une tablette.",
+    sipQ5: "Pourquoi je n'arrive pas à me connecter ?",
+    sipA5: "Vérifie que tu as bien saisi {ip} et, sur Bedrock, que le port est 19132. Si le statut de cette page indique que le serveur est hors ligne, réessaie plus tard.",
+    sipExplore: "Découvrir les classements",
   },
   Deutsch: {
     home: "Startseite",
@@ -279,6 +434,37 @@ const translations: Record<string, Record<string, string>> = {
     bedrockEdition: "BEDROCK EDITION",
     copied: "Kopiert!",
     copyIp: "Server-IP kopieren",
+    sipEyebrow: "MINECRAFT-SERVER",
+    sipTitle: "IncTiers Server-IP",
+    sipDesc1: "Die IP des IncTiers-Minecraft-Servers lautet ",
+    sipDesc2: ". Java-Spieler können mit jeder Version von 1.21 bis 26.3 beitreten, Bedrock-Spieler über Port 19132.",
+    sipStatus: "SERVERSTATUS",
+    sipTierTests: "TIER-TESTS",
+    sipPort: "Port",
+    sipHowTo: "So trittst du dem IncTiers-Server bei",
+    sipJ1: "Öffne Minecraft: Java Edition (jede Version von 1.21 bis 26.3).",
+    sipJ2: "Klicke auf Mehrspieler und dann auf Server hinzufügen.",
+    sipJ3a: "Gib ",
+    sipJ3b: " als Serveradresse ein und klicke auf Fertig.",
+    sipJ4: "Wähle IncTiers in der Serverliste aus und klicke auf Server beitreten.",
+    sipB1: "Öffne Minecraft: Bedrock Edition und gehe auf Spielen, dann Server.",
+    sipB2: "Scrolle nach unten und tippe auf Server hinzufügen.",
+    sipB3a: "Gib ",
+    sipB3b: " als Serveradresse und ",
+    sipB3c: " als Port ein.",
+    sipB4: "Speichere und tippe in deiner Serverliste auf IncTiers, um beizutreten.",
+    sipQuestions: "Fragen zum Server",
+    sipQ1: "Wie lautet die IP des IncTiers-Servers?",
+    sipA1: "Die Server-IP lautet {ip}. Die Java Edition nutzt den Standardport 25565, du musst also keinen Port angeben. In der Bedrock Edition verwendest du Port 19132.",
+    sipQ2: "Welche Minecraft-Versionen können beitreten?",
+    sipA2: "Spieler der Java Edition können mit jeder Version von 1.21 bis 26.3 beitreten. Bedrock-Spieler sollten eine aktuelle Version der Bedrock Edition verwenden.",
+    sipQ3: "Kann ich über die Bedrock Edition beitreten?",
+    sipA3: "Ja. Bedrock-Spieler auf Windows, Smartphones und Tablets können {ip} über Port 19132 beitreten und brauchen keinen Java-Account.",
+    sipQ4: "Kann ich mit Xbox, PlayStation oder Switch beitreten?",
+    sipA4: "Auf Konsolen lassen sich keine eigenen Server direkt hinzufügen. Am einfachsten spielst du Bedrock daher mit Windows, Smartphone oder Tablet.",
+    sipQ5: "Warum kann ich mich nicht verbinden?",
+    sipA5: "Prüfe, ob du {ip} korrekt eingegeben hast und bei Bedrock, ob der Port 19132 ist. Wenn der Status auf dieser Seite den Server als offline anzeigt, versuche es später erneut.",
+    sipExplore: "Rangliste ansehen",
   },
   Polski: {
     home: "Strona główna",
@@ -309,6 +495,37 @@ const translations: Record<string, Record<string, string>> = {
     bedrockEdition: "WERSJA BEDROCK",
     copied: "Skopiowano!",
     copyIp: "Kopiuj IP",
+    sipEyebrow: "SERWER MINECRAFT",
+    sipTitle: "IP serwera IncTiers",
+    sipDesc1: "IP serwera Minecraft IncTiers to ",
+    sipDesc2: ". Gracze Java mogą dołączyć na dowolnej wersji od 1.21 do 26.3, a gracze Bedrock przez port 19132.",
+    sipStatus: "STATUS SERWERA",
+    sipTierTests: "TESTY TIERÓW",
+    sipPort: "Port",
+    sipHowTo: "Jak dołączyć do serwera IncTiers",
+    sipJ1: "Otwórz Minecraft: Java Edition (dowolna wersja od 1.21 do 26.3).",
+    sipJ2: "Kliknij Gra wieloosobowa, a potem Dodaj serwer.",
+    sipJ3a: "Wpisz ",
+    sipJ3b: " jako adres serwera i kliknij Gotowe.",
+    sipJ4: "Wybierz IncTiers z listy serwerów i kliknij Dołącz do serwera.",
+    sipB1: "Otwórz Minecraft: Bedrock Edition i przejdź do Graj, a potem Serwery.",
+    sipB2: "Przewiń w dół i dotknij Dodaj serwer.",
+    sipB3a: "Wpisz ",
+    sipB3b: " jako adres serwera i ",
+    sipB3c: " jako port.",
+    sipB4: "Zapisz, a następnie dotknij IncTiers na liście serwerów, aby dołączyć.",
+    sipQuestions: "Pytania o serwer",
+    sipQ1: "Jakie jest IP serwera IncTiers?",
+    sipA1: "IP serwera to {ip}. Java Edition używa domyślnego portu 25565, więc nie musisz dodawać portu. W Bedrock Edition użyj portu 19132.",
+    sipQ2: "Jakie wersje Minecrafta mogą dołączyć?",
+    sipA2: "Gracze Java Edition mogą dołączyć na dowolnej wersji od 1.21 do 26.3. Gracze Bedrock powinni używać aktualnej wersji Bedrock Edition.",
+    sipQ3: "Czy mogę dołączyć z Bedrock Edition?",
+    sipA3: "Tak. Gracze Bedrock na Windowsie, telefonach i tabletach mogą dołączyć do {ip} przez port 19132 i nie potrzebują konta Java.",
+    sipQ4: "Czy mogę dołączyć z Xbox, PlayStation lub Switcha?",
+    sipA4: "Konsole nie pozwalają bezpośrednio dodawać własnych serwerów, więc najłatwiej grać w Bedrock z Windowsa, telefonu lub tabletu.",
+    sipQ5: "Dlaczego nie mogę się połączyć?",
+    sipA5: "Sprawdź, czy poprawnie wpisałeś {ip} oraz czy w Bedrock port to 19132. Jeśli status na tej stronie pokazuje serwer jako offline, spróbuj ponownie później.",
+    sipExplore: "Zobacz rankingi",
   },
   Italiano: {
     home: "Home",
@@ -339,6 +556,37 @@ const translations: Record<string, Record<string, string>> = {
     bedrockEdition: "EDIZIONE BEDROCK",
     copied: "Copiato!",
     copyIp: "Copia IP",
+    sipEyebrow: "SERVER MINECRAFT",
+    sipTitle: "IP del server IncTiers",
+    sipDesc1: "L'IP del server Minecraft IncTiers è ",
+    sipDesc2: ". I giocatori Java possono entrare con qualsiasi versione da 1.21 a 26.3, e i giocatori Bedrock dalla porta 19132.",
+    sipStatus: "STATO DEL SERVER",
+    sipTierTests: "TIER TEST",
+    sipPort: "Porta",
+    sipHowTo: "Come entrare nel server IncTiers",
+    sipJ1: "Apri Minecraft: Java Edition (qualsiasi versione da 1.21 a 26.3).",
+    sipJ2: "Clicca su Multigiocatore, poi su Aggiungi server.",
+    sipJ3a: "Inserisci ",
+    sipJ3b: " come indirizzo del server e clicca su Fine.",
+    sipJ4: "Seleziona IncTiers nella lista dei server e clicca su Entra nel server.",
+    sipB1: "Apri Minecraft: Bedrock Edition e vai su Gioca, poi Server.",
+    sipB2: "Scorri in basso e tocca Aggiungi server.",
+    sipB3a: "Inserisci ",
+    sipB3b: " come indirizzo del server e ",
+    sipB3c: " come porta.",
+    sipB4: "Salva, poi tocca IncTiers nella lista dei server per entrare.",
+    sipQuestions: "Domande sul server",
+    sipQ1: "Qual è l'IP del server IncTiers?",
+    sipA1: "L'IP del server è {ip}. Java Edition usa la porta predefinita 25565, quindi non serve aggiungere una porta. Su Bedrock Edition usa la porta 19132.",
+    sipQ2: "Quali versioni di Minecraft possono entrare?",
+    sipA2: "I giocatori Java Edition possono entrare con qualsiasi versione da 1.21 a 26.3. I giocatori Bedrock dovrebbero usare una versione aggiornata di Bedrock Edition.",
+    sipQ3: "Posso entrare da Bedrock Edition?",
+    sipA3: "Sì. I giocatori Bedrock su Windows, telefoni e tablet possono entrare su {ip} dalla porta 19132 e non serve un account Java.",
+    sipQ4: "Posso entrare da Xbox, PlayStation o Switch?",
+    sipA4: "Le console non permettono di aggiungere server personalizzati direttamente, quindi il modo più semplice per giocare su Bedrock è da Windows, telefono o tablet.",
+    sipQ5: "Perché non riesco a connettermi?",
+    sipA5: "Controlla di aver scritto correttamente {ip} e, su Bedrock, che la porta sia 19132. Se lo stato in questa pagina mostra il server offline, riprova più tardi.",
+    sipExplore: "Esplora le classifiche",
   },
   Nederlands: {
     home: "Home",
@@ -369,6 +617,37 @@ const translations: Record<string, Record<string, string>> = {
     bedrockEdition: "BEDROCK EDITIE",
     copied: "Gekopieerd!",
     copyIp: "Kopieer IP",
+    sipEyebrow: "MINECRAFT-SERVER",
+    sipTitle: "IncTiers server-IP",
+    sipDesc1: "Het IP van de IncTiers Minecraft-server is ",
+    sipDesc2: ". Java-spelers kunnen joinen met elke versie van 1.21 tot 26.3, en Bedrock-spelers via poort 19132.",
+    sipStatus: "SERVERSTATUS",
+    sipTierTests: "TIERTESTS",
+    sipPort: "Poort",
+    sipHowTo: "Zo join je de IncTiers-server",
+    sipJ1: "Open Minecraft: Java Edition (elke versie van 1.21 tot 26.3).",
+    sipJ2: "Klik op Multiplayer en dan op Server toevoegen.",
+    sipJ3a: "Voer ",
+    sipJ3b: " in als serveradres en klik op Klaar.",
+    sipJ4: "Selecteer IncTiers in de serverlijst en klik op Server joinen.",
+    sipB1: "Open Minecraft: Bedrock Edition en ga naar Spelen en dan Servers.",
+    sipB2: "Scroll omlaag en tik op Server toevoegen.",
+    sipB3a: "Voer ",
+    sipB3b: " in als serveradres en ",
+    sipB3c: " als poort.",
+    sipB4: "Sla op en tik op IncTiers in je serverlijst om te joinen.",
+    sipQuestions: "Vragen over de server",
+    sipQ1: "Wat is het IP van de IncTiers-server?",
+    sipA1: "Het server-IP is {ip}. Java Edition gebruikt de standaardpoort 25565, dus je hoeft geen poort toe te voegen. Gebruik op Bedrock Edition poort 19132.",
+    sipQ2: "Welke Minecraft-versies kunnen joinen?",
+    sipA2: "Spelers van Java Edition kunnen joinen met elke versie van 1.21 tot 26.3. Bedrock-spelers kunnen het best een actuele versie van Bedrock Edition gebruiken.",
+    sipQ3: "Kan ik joinen vanaf Bedrock Edition?",
+    sipA3: "Ja. Bedrock-spelers op Windows, telefoons en tablets kunnen joinen op {ip} via poort 19132, zonder Java-account.",
+    sipQ4: "Kan ik joinen op Xbox, PlayStation of Switch?",
+    sipA4: "Op consoles kun je niet rechtstreeks eigen servers toevoegen, dus Bedrock speel je het makkelijkst vanaf Windows, een telefoon of een tablet.",
+    sipQ5: "Waarom kan ik niet verbinden?",
+    sipA5: "Controleer of je {ip} goed hebt getypt en of de poort op Bedrock 19132 is. Als de status op deze pagina de server als offline toont, probeer het later opnieuw.",
+    sipExplore: "Bekijk de ranglijsten",
   },
   Türkçe: {
     home: "Ana Sayfa",
@@ -399,6 +678,37 @@ const translations: Record<string, Record<string, string>> = {
     bedrockEdition: "BEDROCK SÜRÜMÜ",
     copied: "Kopyalandı!",
     copyIp: "IP'yi Kopyala",
+    sipEyebrow: "MINECRAFT SUNUCUSU",
+    sipTitle: "IncTiers Sunucu IP'si",
+    sipDesc1: "IncTiers Minecraft sunucusunun IP'si ",
+    sipDesc2: ". Java oyuncuları 1.21 - 26.3 arasındaki herhangi bir sürümle, Bedrock oyuncuları ise 19132 portuyla katılabilir.",
+    sipStatus: "SUNUCU DURUMU",
+    sipTierTests: "TİER TESTLERİ",
+    sipPort: "Port",
+    sipHowTo: "IncTiers sunucusuna nasıl katılırsın",
+    sipJ1: "Minecraft: Java Edition'ı aç (1.21 - 26.3 arasındaki herhangi bir sürüm).",
+    sipJ2: "Çok Oyunculu'ya, ardından Sunucu Ekle'ye tıkla.",
+    sipJ3a: "",
+    sipJ3b: " adresini Sunucu Adresi olarak gir ve Bitti'ye tıkla.",
+    sipJ4: "Sunucu listesinde IncTiers'ı seç ve Sunucuya Katıl'a tıkla.",
+    sipB1: "Minecraft: Bedrock Edition'ı aç, Oyna'ya, ardından Sunucular'a git.",
+    sipB2: "Aşağı kaydır ve Sunucu Ekle'ye dokun.",
+    sipB3a: "",
+    sipB3b: " adresini Sunucu Adresi, ",
+    sipB3c: " değerini Port olarak gir.",
+    sipB4: "Kaydet, ardından katılmak için sunucu listende IncTiers'a dokun.",
+    sipQuestions: "Sunucu soruları",
+    sipQ1: "IncTiers sunucusunun IP'si nedir?",
+    sipA1: "Sunucu IP'si {ip}. Java Edition varsayılan 25565 portunu kullanır, yani port eklemene gerek yok. Bedrock Edition'da 19132 portunu kullan.",
+    sipQ2: "Hangi Minecraft sürümleri katılabilir?",
+    sipA2: "Java Edition oyuncuları 1.21 - 26.3 arasındaki herhangi bir sürümle katılabilir. Bedrock oyuncuları Bedrock Edition'ın güncel bir sürümünü kullanmalı.",
+    sipQ3: "Bedrock Edition'dan katılabilir miyim?",
+    sipA3: "Evet. Windows, telefon ve tabletteki Bedrock oyuncuları {ip} adresine 19132 portundan katılabilir ve Java hesabına ihtiyaç duymaz.",
+    sipQ4: "Xbox, PlayStation veya Switch'ten katılabilir miyim?",
+    sipA4: "Konsollar doğrudan özel sunucu eklemeye izin vermez, bu yüzden Bedrock'ta oynamanın en kolay yolu Windows, telefon veya tablettir.",
+    sipQ5: "Neden bağlanamıyorum?",
+    sipA5: "{ip} adresini doğru yazdığını ve Bedrock'ta portun 19132 olduğunu kontrol et. Bu sayfadaki durum sunucuyu çevrimdışı gösteriyorsa daha sonra tekrar dene.",
+    sipExplore: "Sıralamalara göz at",
   },
   Čeština: {
     home: "Domů",
@@ -429,6 +739,37 @@ const translations: Record<string, Record<string, string>> = {
     bedrockEdition: "BEDROCK EDICE",
     copied: "Zkopírováno!",
     copyIp: "Kopírovat IP",
+    sipEyebrow: "MINECRAFT SERVER",
+    sipTitle: "IP serveru IncTiers",
+    sipDesc1: "IP minecraftového serveru IncTiers je ",
+    sipDesc2: ". Hráči Javy se mohou připojit na jakékoli verzi od 1.21 do 26.3 a hráči Bedrocku přes port 19132.",
+    sipStatus: "STAV SERVERU",
+    sipTierTests: "TIER TESTY",
+    sipPort: "Port",
+    sipHowTo: "Jak se připojit na server IncTiers",
+    sipJ1: "Otevři Minecraft: Java Edition (jakákoli verze od 1.21 do 26.3).",
+    sipJ2: "Klikni na Hra více hráčů a poté na Přidat server.",
+    sipJ3a: "Zadej ",
+    sipJ3b: " jako adresu serveru a klikni na Hotovo.",
+    sipJ4: "Vyber IncTiers v seznamu serverů a klikni na Připojit se k serveru.",
+    sipB1: "Otevři Minecraft: Bedrock Edition a přejdi na Hrát a poté na Servery.",
+    sipB2: "Posuň se dolů a klepni na Přidat server.",
+    sipB3a: "Zadej ",
+    sipB3b: " jako adresu serveru a ",
+    sipB3c: " jako port.",
+    sipB4: "Ulož a pro připojení klepni na IncTiers v seznamu serverů.",
+    sipQuestions: "Otázky o serveru",
+    sipQ1: "Jaká je IP serveru IncTiers?",
+    sipA1: "IP serveru je {ip}. Java Edition používá výchozí port 25565, takže port přidávat nemusíš. V Bedrock Edition použij port 19132.",
+    sipQ2: "Jaké verze Minecraftu se mohou připojit?",
+    sipA2: "Hráči Java Edition se mohou připojit na jakékoli verzi od 1.21 do 26.3. Hráči Bedrocku by měli používat aktuální verzi Bedrock Edition.",
+    sipQ3: "Mohu se připojit z Bedrock Edition?",
+    sipA3: "Ano. Hráči Bedrocku na Windows, telefonech a tabletech se mohou připojit na {ip} přes port 19132 a nepotřebují účet Java.",
+    sipQ4: "Mohu se připojit z Xboxu, PlayStationu nebo Switche?",
+    sipA4: "Konzole neumožňují přidávat vlastní servery přímo, takže nejsnáze se na Bedrocku hraje z Windows, telefonu nebo tabletu.",
+    sipQ5: "Proč se nemohu připojit?",
+    sipA5: "Zkontroluj, že jsi správně napsal {ip} a na Bedrocku že je port 19132. Pokud stav na této stránce ukazuje server jako offline, zkus to později.",
+    sipExplore: "Prozkoumat žebříčky",
   },
   Svenska: {
     home: "Hem",
@@ -459,6 +800,37 @@ const translations: Record<string, Record<string, string>> = {
     bedrockEdition: "BEDROCK-UTGÅVA",
     copied: "Kopierad!",
     copyIp: "Kopiera IP",
+    sipEyebrow: "MINECRAFT-SERVER",
+    sipTitle: "IncTiers server-IP",
+    sipDesc1: "IP-adressen till IncTiers Minecraft-server är ",
+    sipDesc2: ". Java-spelare kan ansluta med vilken version som helst från 1.21 till 26.3, och Bedrock-spelare via port 19132.",
+    sipStatus: "SERVERSTATUS",
+    sipTierTests: "TIER-TESTER",
+    sipPort: "Port",
+    sipHowTo: "Så ansluter du till IncTiers-servern",
+    sipJ1: "Öppna Minecraft: Java Edition (valfri version från 1.21 till 26.3).",
+    sipJ2: "Klicka på Multiplayer och sedan på Lägg till server.",
+    sipJ3a: "Ange ",
+    sipJ3b: " som serveradress och klicka på Klar.",
+    sipJ4: "Välj IncTiers i serverlistan och klicka på Anslut till server.",
+    sipB1: "Öppna Minecraft: Bedrock Edition och gå till Spela och sedan Servrar.",
+    sipB2: "Scrolla ned och tryck på Lägg till server.",
+    sipB3a: "Ange ",
+    sipB3b: " som serveradress och ",
+    sipB3c: " som port.",
+    sipB4: "Spara och tryck sedan på IncTiers i din serverlista för att ansluta.",
+    sipQuestions: "Frågor om servern",
+    sipQ1: "Vad är IP-adressen till IncTiers-servern?",
+    sipA1: "Server-IP:t är {ip}. Java Edition använder standardporten 25565, så du behöver inte lägga till någon port. På Bedrock Edition använder du port 19132.",
+    sipQ2: "Vilka Minecraft-versioner kan ansluta?",
+    sipA2: "Spelare på Java Edition kan ansluta med vilken version som helst från 1.21 till 26.3. Bedrock-spelare bör använda en uppdaterad version av Bedrock Edition.",
+    sipQ3: "Kan jag ansluta från Bedrock Edition?",
+    sipA3: "Ja. Bedrock-spelare på Windows, mobiler och surfplattor kan ansluta till {ip} via port 19132 och behöver inget Java-konto.",
+    sipQ4: "Kan jag ansluta med Xbox, PlayStation eller Switch?",
+    sipA4: "Konsoler låter dig inte lägga till egna servrar direkt, så det enklaste sättet att spela Bedrock är från Windows, en mobil eller en surfplatta.",
+    sipQ5: "Varför kan jag inte ansluta?",
+    sipA5: "Kontrollera att du skrev {ip} rätt och, på Bedrock, att porten är 19132. Om statusen på den här sidan visar servern som offline, försök igen senare.",
+    sipExplore: "Utforska rankingen",
   }
 }
 
@@ -773,7 +1145,7 @@ export default function Home() {
   // ---------- Переиспользуемые куски ----------
 
   const IpPill = ({ small = false }: { small?: boolean }) => (
-    <div className={`flex items-center gap-2 bg-[#161d2a] border border-[#1f293a] rounded-lg ${small ? "px-2 py-1 text-[11px]" : "px-3.5 py-2.5 text-sm"} font-bold text-white w-fit`}>
+    <div className={`flex items-center gap-2 bg-[#161d2a] border border-[#1f293a] rounded-lg ${small ? "px-2 h-[22px] text-[11px]" : "px-3.5 py-2.5 text-sm"} font-bold text-white w-fit`}>
       <span>{SERVER_IP}</span>
       <button onClick={copyServerIp} className="text-zinc-400 hover:text-white cursor-pointer" aria-label="Copy IP">
         {copiedIp ? <Check className={small ? "w-3 h-3" : "w-4 h-4"} /> : <Copy className={small ? "w-3 h-3" : "w-4 h-4"} />}
@@ -783,14 +1155,12 @@ export default function Home() {
 
   const ServerBadge = () => (
     <div className="flex items-center gap-2.5">
-      <div className="w-10 h-10 rounded-lg bg-amber-500/15 flex items-center justify-center">
-        <Trophy className="w-6 h-6 text-amber-400" />
-      </div>
+      <img src="/overall.svg" alt="" className="w-11 h-11 object-contain" />
       <div className="flex flex-col gap-1">
         <div className="text-[9px] tracking-wider text-zinc-400 uppercase leading-none">{t("serverIpLabel")}</div>
         <div className="flex items-center gap-1.5">
           <IpPill small />
-          <a href={DISCORD_URL} target="_blank" rel="noreferrer" className="w-6 h-6 rounded-md bg-[#2f5bff] hover:bg-[#4a70ff] flex items-center justify-center text-white transition">
+          <a href={DISCORD_URL} target="_blank" rel="noreferrer" className="w-[22px] h-[22px] rounded-md bg-[#2f5bff] hover:bg-[#4a70ff] flex items-center justify-center text-white transition">
             <DiscordIcon className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -928,7 +1298,7 @@ export default function Home() {
         <div className="relative">
           <button
             onClick={() => setIsInfoOpen(!isInfoOpen)}
-            className="flex items-center gap-2 bg-[#141b26] border border-[#18202a] hover:bg-[#1b2434] text-white text-[13px] font-medium px-4 py-2.5 rounded-lg transition cursor-pointer"
+            className="flex items-center gap-2 bg-[#141b26] border border-[#18202a] hover:bg-[#1b2434] text-white text-xs font-semibold px-3 h-8 rounded-lg transition cursor-pointer"
           >
             <Info className="w-4 h-4" />
             <span>{t("information")}</span>
@@ -1029,6 +1399,8 @@ export default function Home() {
           background: #fff;
           animation: loaderBlink 1s ease-in-out infinite;
         }
+        @keyframes lineGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        .sip-line { transform-origin: left; animation: lineGrow 0.6s 0.2s ease-out both; }
         @keyframes tabPop {
           from { opacity: 0.6; transform: translateY(4px); }
           to { opacity: 1; transform: translateY(0); }
@@ -1463,34 +1835,37 @@ export default function Home() {
         {activeTab === "server-ip" && (
           <div className="flex flex-col gap-10 pb-4">
             {/* Верхний баннер с IP и статусом сервера */}
-            <section className={`${CARD} rounded-3xl p-8 md:p-10 bg-gradient-to-br from-[#131924] via-[#121822] to-[#121822] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8`}>
+            <section className={`${CARD} mode-fade rounded-3xl p-8 md:p-10 bg-gradient-to-br from-[#131924] via-[#121822] to-[#121822] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8`}>
               <div className="flex flex-col gap-5 max-w-xl">
                 <div className="flex items-center gap-2.5 text-[11px] font-bold tracking-widest text-amber-400 uppercase">
-                  <span className="w-4 h-[2px] bg-amber-400 inline-block" />
-                  <span>MINECRAFT SERVER</span>
+                  <span className="w-4 h-[2px] bg-amber-400 inline-block sip-line" />
+                  <span>{t("sipEyebrow")}</span>
                 </div>
                 <h1 className="text-4xl md:text-[42px] font-extrabold text-white tracking-tight leading-none">
-                  IncTiers Server IP
+                  {t("sipTitle")}
                 </h1>
                 <p className="text-sm text-zinc-400 leading-relaxed">
-                  The IncTiers Minecraft server IP is <span className="text-white font-bold">{SERVER_IP}</span>. Java players can join on any version from 1.21 - 26.3, and Bedrock players can join on port 19132.
+                  {t("sipDesc1")}<span className="text-white font-bold">{SERVER_IP}</span>{t("sipDesc2")}
                 </p>
-                <div className="pt-1">
+                <div className="pt-1 transition-transform duration-200 hover:scale-[1.02] origin-left w-fit">
                   <IpPill />
                 </div>
               </div>
 
               {/* Правая карточка SERVER STATUS */}
-              <div className="bg-[#0b1018] border border-[#18202a] rounded-2xl px-6 py-5 flex items-center gap-5 w-full lg:w-auto lg:min-w-[340px]">
-                <div className="w-16 h-16 rounded-2xl bg-amber-500/15 flex items-center justify-center shrink-0">
+              <div className="group bg-[#0b1018] border border-[#18202a] hover:border-[#2a364a] rounded-2xl px-6 py-5 flex items-center gap-5 w-full lg:w-auto lg:min-w-[340px] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/30">
+                <div className="w-16 h-16 rounded-2xl bg-amber-500/15 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
                   <Trophy className="w-9 h-9 text-amber-400" />
                 </div>
                 <div className="flex flex-col gap-1">
                   <div className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
-                    SERVER STATUS
+                    {t("sipStatus")}
                   </div>
                   <div className="flex items-center gap-2 text-lg font-extrabold text-white">
-                    <span className={`w-2.5 h-2.5 rounded-full ${status ? (status.online ? "bg-emerald-500" : "bg-red-500") : "bg-emerald-500"}`} />
+                    <span className="relative flex w-2.5 h-2.5">
+                      <span className={`absolute inline-flex h-full w-full rounded-full opacity-60 animate-ping ${status ? (status.online ? "bg-emerald-500" : "bg-red-500") : "bg-emerald-500"}`} />
+                      <span className={`relative inline-flex w-2.5 h-2.5 rounded-full ${status ? (status.online ? "bg-emerald-500" : "bg-red-500") : "bg-emerald-500"}`} />
+                    </span>
                     <span>{status ? (status.online ? t("online") : t("offline")) : t("online")}</span>
                   </div>
                   <div className="text-xs text-zinc-400">
@@ -1504,154 +1879,119 @@ export default function Home() {
 
             {/* 4 карточки характеристик */}
             <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className={`${CARD} rounded-2xl px-6 py-5 flex flex-col gap-1.5`}>
-                <span className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
-                  {t("serverAddress")}
-                </span>
-                <span className="text-base font-extrabold text-white">{SERVER_IP}</span>
-              </div>
-              <div className={`${CARD} rounded-2xl px-6 py-5 flex flex-col gap-1.5`}>
-                <span className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
-                  {t("javaEdition")}
-                </span>
-                <span className="text-base font-extrabold text-white">1.21 - 26.3</span>
-              </div>
-              <div className={`${CARD} rounded-2xl px-6 py-5 flex flex-col gap-1.5`}>
-                <span className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
-                  {t("bedrockEdition")}
-                </span>
-                <span className="text-base font-extrabold text-white">Port 19132</span>
-              </div>
-              <div className={`${CARD} rounded-2xl px-6 py-5 flex flex-col gap-1.5`}>
-                <span className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
-                  TIER TESTS
-                </span>
-                <span className="text-base font-extrabold text-white">/tiertest</span>
-              </div>
+              {[
+                { label: t("serverAddress"), value: SERVER_IP },
+                { label: t("javaEdition"), value: "1.21 - 26.3" },
+                { label: t("bedrockEdition"), value: `${t("sipPort")} 19132` },
+                { label: t("sipTierTests"), value: "/tiertest" },
+              ].map((c, i) => (
+                <div
+                  key={c.label}
+                  className={`${CARD} mode-fade rounded-2xl px-6 py-5 flex flex-col gap-1.5 transition-all duration-300 hover:-translate-y-1 hover:border-[#2a364a] hover:bg-[#141b26] hover:shadow-lg hover:shadow-black/20`}
+                  style={{ animationDelay: `${80 + i * 70}ms` }}
+                >
+                  <span className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">{c.label}</span>
+                  <span className="text-base font-extrabold text-white">{c.value}</span>
+                </div>
+              ))}
             </section>
 
             {/* Инструкции: How to join */}
-            <section className="flex flex-col gap-5">
-              <PageHeading>How to join the IncTiers server</PageHeading>
+            <section className="flex flex-col gap-5 mode-fade" style={{ animationDelay: "200ms" }}>
+              <PageHeading>{t("sipHowTo")}</PageHeading>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                {/* Java Edition */}
-                <div className={`${CARD} rounded-2xl p-7 flex flex-col gap-5`}>
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-[#161d2a] border border-[#1f293a] flex items-center justify-center">
-                      <img src="/vanilla.svg" alt="Java" className="w-5 h-5 object-contain" />
+                {[
+                  {
+                    key: "java",
+                    icon: "/vanilla.svg",
+                    title: "Java Edition",
+                    steps: [
+                      <span key="1">{t("sipJ1")}</span>,
+                      <span key="2">{t("sipJ2")}</span>,
+                      <span key="3">{t("sipJ3a")}<b className="text-white">{SERVER_IP}</b>{t("sipJ3b")}</span>,
+                      <span key="4">{t("sipJ4")}</span>,
+                    ],
+                  },
+                  {
+                    key: "bedrock",
+                    icon: "/smp.svg",
+                    title: "Bedrock Edition",
+                    steps: [
+                      <span key="1">{t("sipB1")}</span>,
+                      <span key="2">{t("sipB2")}</span>,
+                      <span key="3">{t("sipB3a")}<b className="text-white">{SERVER_IP}</b>{t("sipB3b")}<b className="text-white">19132</b>{t("sipB3c")}</span>,
+                      <span key="4">{t("sipB4")}</span>,
+                    ],
+                  },
+                ].map((card, ci) => (
+                  <div
+                    key={card.key}
+                    className={`${CARD} group/card mode-fade rounded-2xl p-7 flex flex-col gap-5 transition-all duration-300 hover:border-[#2a364a] hover:-translate-y-0.5`}
+                    style={{ animationDelay: `${260 + ci * 90}ms` }}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-xl bg-[#161d2a] border border-[#1f293a] flex items-center justify-center transition-transform duration-300 group-hover/card:scale-110 group-hover/card:-rotate-6">
+                        <img src={card.icon} alt={card.title} className="w-5 h-5 object-contain" />
+                      </div>
+                      <h3 className="text-base font-extrabold text-white">{card.title}</h3>
                     </div>
-                    <h3 className="text-base font-extrabold text-white">Java Edition</h3>
+                    <ol className="flex flex-col gap-3.5 text-[13px] text-zinc-400">
+                      {card.steps.map((step, i) => (
+                        <li
+                          key={i}
+                          className="group/step flex items-center gap-3.5 mode-fade transition-colors duration-200 hover:text-zinc-200"
+                          style={{ animationDelay: `${340 + ci * 90 + i * 70}ms` }}
+                        >
+                          <span className="w-6 h-6 rounded-md bg-[#1a2230] text-zinc-200 font-bold text-xs flex items-center justify-center shrink-0 transition-all duration-200 group-hover/step:bg-amber-500/20 group-hover/step:text-amber-400 group-hover/step:scale-110">
+                            {i + 1}
+                          </span>
+                          {step}
+                        </li>
+                      ))}
+                    </ol>
                   </div>
-                  <ol className="flex flex-col gap-3.5 text-[13px] text-zinc-400">
-                    <li className="flex items-center gap-3.5">
-                      <span className="w-6 h-6 rounded-md bg-[#1a2230] text-zinc-200 font-bold text-xs flex items-center justify-center shrink-0">1</span>
-                      <span>Open Minecraft: Java Edition (any version from 1.21 - 26.3).</span>
-                    </li>
-                    <li className="flex items-center gap-3.5">
-                      <span className="w-6 h-6 rounded-md bg-[#1a2230] text-zinc-200 font-bold text-xs flex items-center justify-center shrink-0">2</span>
-                      <span>Click Multiplayer, then Add Server.</span>
-                    </li>
-                    <li className="flex items-center gap-3.5">
-                      <span className="w-6 h-6 rounded-md bg-[#1a2230] text-zinc-200 font-bold text-xs flex items-center justify-center shrink-0">3</span>
-                      <span>Enter <b className="text-white">{SERVER_IP}</b> as the Server Address and click Done.</span>
-                    </li>
-                    <li className="flex items-center gap-3.5">
-                      <span className="w-6 h-6 rounded-md bg-[#1a2230] text-zinc-200 font-bold text-xs flex items-center justify-center shrink-0">4</span>
-                      <span>Select IncTiers in the server list and click Join Server.</span>
-                    </li>
-                  </ol>
-                </div>
-
-                {/* Bedrock Edition */}
-                <div className={`${CARD} rounded-2xl p-7 flex flex-col gap-5`}>
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-[#161d2a] border border-[#1f293a] flex items-center justify-center">
-                      <img src="/smp.svg" alt="Bedrock" className="w-5 h-5 object-contain" />
-                    </div>
-                    <h3 className="text-base font-extrabold text-white">Bedrock Edition</h3>
-                  </div>
-                  <ol className="flex flex-col gap-3.5 text-[13px] text-zinc-400">
-                    <li className="flex items-center gap-3.5">
-                      <span className="w-6 h-6 rounded-md bg-[#1a2230] text-zinc-200 font-bold text-xs flex items-center justify-center shrink-0">1</span>
-                      <span>Open Minecraft: Bedrock Edition and go to Play, then Servers.</span>
-                    </li>
-                    <li className="flex items-center gap-3.5">
-                      <span className="w-6 h-6 rounded-md bg-[#1a2230] text-zinc-200 font-bold text-xs flex items-center justify-center shrink-0">2</span>
-                      <span>Scroll down and tap Add Server.</span>
-                    </li>
-                    <li className="flex items-center gap-3.5">
-                      <span className="w-6 h-6 rounded-md bg-[#1a2230] text-zinc-200 font-bold text-xs flex items-center justify-center shrink-0">3</span>
-                      <span>Enter <b className="text-white">{SERVER_IP}</b> as the Server Address and <b className="text-white">19132</b> as the Port.</span>
-                    </li>
-                    <li className="flex items-center gap-3.5">
-                      <span className="w-6 h-6 rounded-md bg-[#1a2230] text-zinc-200 font-bold text-xs flex items-center justify-center shrink-0">4</span>
-                      <span>Save, then tap IncTiers in your server list to join.</span>
-                    </li>
-                  </ol>
-                </div>
+                ))}
               </div>
             </section>
 
             {/* Аккордеон Server questions */}
-            <section className="flex flex-col items-center gap-6 pt-2">
+            <section className="flex flex-col items-center gap-6 pt-2 mode-fade" style={{ animationDelay: "380ms" }}>
               <h2 className="text-xl font-extrabold text-white tracking-tight text-center">
-                Server questions
+                {t("sipQuestions")}
               </h2>
 
               <div className={`${CARD} w-full max-w-[760px] rounded-2xl overflow-hidden divide-y divide-[#18202a]`}>
-                {[
-                  {
-                    q: "What is the IncTiers server IP?",
-                    a: `The server IP is ${SERVER_IP}. Java Edition uses the default port 25565, so you don't need to add a port. On Bedrock Edition, use port 19132.`,
-                  },
-                  {
-                    q: "Which Minecraft versions can join?",
-                    a: "Java Edition players can join on any version from 1.21 - 26.3. Bedrock players should use an up-to-date version of Bedrock Edition.",
-                  },
-                  {
-                    q: "Can I join from Bedrock Edition?",
-                    a: `Yes. Bedrock players on Windows, phones and tablets can join at ${SERVER_IP} on port 19132, and they don't need a Java account.`,
-                  },
-                  {
-                    q: "Can I join on Xbox, PlayStation or Switch?",
-                    a: "Consoles don't let you add custom servers directly, so the easiest way to play on Bedrock is from Windows, a phone or a tablet.",
-                  },
-                  {
-                    q: "Why can't I connect?",
-                    a: `Check that you typed ${SERVER_IP} correctly and, on Bedrock, that the port is 19132. If the status on this page shows the server as offline, try again later.`,
-                  },
-                ].map((item, idx) => {
-                  const n = idx + 1
+                {[1, 2, 3, 4, 5].map((n) => {
                   const open = openFaq === n
                   return (
                     <div
                       key={n}
-                      className={`relative transition-colors ${
-                        open ? "bg-gradient-to-r from-[#1c1a15] via-[#141922] to-[#121822]" : ""
-                      }`}
+                      className={`relative transition-colors duration-300 ${open ? "bg-gradient-to-r from-[#1c1a15] via-[#141922] to-[#121822]" : "hover:bg-white/[0.02]"}`}
                     >
-                      {open && <span className="absolute left-0 top-0 bottom-0 w-[2px] bg-amber-400" />}
+                      <span className={`absolute left-0 top-0 bottom-0 w-[2px] bg-amber-400 origin-center transition-transform duration-300 ${open ? "scale-y-100" : "scale-y-0"}`} />
                       <button
                         onClick={() => setOpenFaq(open ? null : n)}
                         className="w-full flex items-center gap-4 px-6 py-5 text-left cursor-pointer"
                       >
-                        <span className={`text-[11px] font-semibold w-5 ${open ? "text-amber-400" : "text-zinc-500"}`}>
+                        <span className={`text-[11px] font-semibold w-5 transition-colors duration-300 ${open ? "text-amber-400" : "text-zinc-500"}`}>
                           {String(n).padStart(2, "0")}
                         </span>
-<span className="flex-1 text-sm font-bold text-white">{item.q}</span>
+                        <span className="flex-1 text-sm font-bold text-white">{t(`sipQ${n}`)}</span>
                         <span
-                          className={`w-7 h-7 rounded-md flex items-center justify-center transition ${
+                          className={`w-7 h-7 rounded-md flex items-center justify-center transition-colors duration-300 ${
                             open ? "bg-amber-500/20 text-amber-400" : "bg-[#1a2230] text-zinc-400 hover:text-white"
                           }`}
                         >
-                          {open ? <X className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                          <Plus className={`w-3.5 h-3.5 transition-transform duration-300 ${open ? "rotate-45" : ""}`} />
                         </span>
                       </button>
-                      {open && (
-                        <div className="px-6 pb-6 pl-[60px] pr-12">
-                          <p className="text-[13px] text-zinc-400 leading-relaxed">{item.a}</p>
+                      <div className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                        <div className="overflow-hidden">
+                          <div className="px-6 pb-6 pl-[60px] pr-12">
+                            <p className="text-[13px] text-zinc-400 leading-relaxed">{t(`sipA${n}`).replace("{ip}", SERVER_IP)}</p>
+                          </div>
                         </div>
-                      )}
+                      </div>
                     </div>
                   )
                 })}
@@ -1659,10 +1999,10 @@ export default function Home() {
 
               <button
                 onClick={() => goTo("rankings", "overall")}
-                className="mt-2 flex items-center gap-2 bg-[#f4f4f5] hover:bg-white text-black font-bold px-6 py-3.5 rounded-xl transition text-xs cursor-pointer shadow-lg"
+                className="group mt-2 flex items-center gap-2 bg-[#f4f4f5] hover:bg-white text-black font-bold px-6 py-3.5 rounded-xl transition-all duration-200 text-xs cursor-pointer shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-95"
               >
-                <span>Explore the rankings</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>{t("sipExplore")}</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
               </button>
             </section>
           </div>
