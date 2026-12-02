@@ -517,22 +517,23 @@ const MODES = [
   { id: "UHC", label: "UHC", icon: "/uhc.svg", title: "Minecraft UHC Tier List" },
   { id: "Pot", label: "Pot", icon: "/pot.svg", title: "Minecraft Pot PvP Tier List" },
   { id: "NethOP", label: "NethOP", icon: "/nethop.svg", title: "NethOP (Netherite OP) Tier List" },
+  { id: "NethPot", label: "NethPot", icon: "/nethop.svg", title: "NethPot (Netherite Pot) Tier List" },
   { id: "SMP", label: "SMP", icon: "/smp.svg", title: "Minecraft SMP PvP Tier List" },
   { id: "Sword", label: "Sword", icon: "/sword.svg", title: "Minecraft Sword PvP Tier List" },
   { id: "Axe", label: "Axe", icon: "/axe.svg", title: "Minecraft Axe PvP Tier List" },
   { id: "Mace", label: "Mace", icon: "/mace.svg", title: "Minecraft Mace PvP Tier List" },
 ]
 
-const GAMEMODE_IDS = ["Vanilla", "UHC", "Pot", "NethOP", "SMP", "Sword", "Axe", "Mace"]
+const GAMEMODE_IDS = ["Vanilla", "UHC", "Pot", "NethOP", "NethPot", "SMP", "Sword", "Axe", "Mace"]
 const FOOTER_COL_1 = ["overall", "UHC", "NethOP", "Sword", "Mace"]
-const FOOTER_COL_2 = ["Vanilla", "Pot", "SMP", "Axe"]
+const FOOTER_COL_2 = ["Vanilla", "Pot", "NethPot", "SMP", "Axe"]
 
 const TIER_ROWS = [
   { name: "Tier 1", ht: 60, lt: 45, row: "bg-amber-900/25 text-amber-400", trophy: "text-amber-400" },
   { name: "Tier 2", ht: 30, lt: 20, row: "bg-zinc-600/20 text-zinc-300", trophy: "text-zinc-300" },
   { name: "Tier 3", ht: 10, lt: 6, row: "bg-orange-900/25 text-orange-400", trophy: "text-orange-400" },
-  { name: "Tier 4", ht: 4, lt: 3, row: "bg-[#121823] text-zinc-300", trophy: "" },
-  { name: "Tier 5", ht: 2, lt: 1, row: "bg-[#121823] text-zinc-300", trophy: "" },
+  { name: "Tier 4", ht: 4, lt: 3, row: "bg-[#141b26] text-zinc-300", trophy: "" },
+  { name: "Tier 5", ht: 2, lt: 1, row: "bg-[#141b26] text-zinc-300", trophy: "" },
 ]
 
 const TITLE_ROWS = [
@@ -570,8 +571,8 @@ const EVENTS = [
 const FAQ_KEYS = [1, 2, 3, 4, 5, 6, 7, 8, 9]
 
 // Общие классы (цвета со скриншотов)
-const CARD = "bg-[#0f151e] border border-[#171f2b]"
-const SOFT = "bg-[#121823] border border-[#1b2433]"
+const CARD = "bg-[#121822] border border-[#18202a]"
+const SOFT = "bg-[#141b26] border border-[#1b2433]"
 
 function DiscordIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   return (
@@ -927,7 +928,7 @@ export default function Home() {
         <div className="relative">
           <button
             onClick={() => setIsInfoOpen(!isInfoOpen)}
-            className="flex items-center gap-2 bg-[#161e2c] hover:bg-[#1d2738] text-white text-[13px] font-medium px-4 py-2.5 rounded-lg transition cursor-pointer"
+            className="flex items-center gap-2 bg-[#141b26] border border-[#18202a] hover:bg-[#1b2434] text-white text-[13px] font-medium px-4 py-2.5 rounded-lg transition cursor-pointer"
           >
             <Info className="w-4 h-4" />
             <span>{t("information")}</span>
@@ -1005,7 +1006,7 @@ export default function Home() {
   const MaxW = "mx-auto w-full max-w-[1600px] px-[30px]"
 
   return (
-    <main className="min-h-screen bg-[#0d121a] text-white flex flex-col w-full">
+    <main className="min-h-screen bg-[#10161d] text-white flex flex-col w-full">
       <style jsx global>{`
         @keyframes modeFade {
           from { opacity: 0; transform: translateY(8px); }
@@ -1036,7 +1037,7 @@ export default function Home() {
       <div className={`${MaxW} pt-6 flex flex-col gap-10`}>
 
         {/* ===== ШАПКА ===== */}
-        <header className="grid grid-cols-[auto_1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4 bg-[#0f141c] border border-[#171f2b] rounded-2xl px-4 py-3 relative z-40">
+        <header className="grid grid-cols-[auto_1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4 bg-[#121822] border border-[#18202a] rounded-[20px] px-5 h-[57px] relative z-40">
           <button onClick={() => goTo("home")} className="flex items-center cursor-pointer w-fit">
             <img src="/logo.png" alt="IncTiers Logo" className="h-9 w-auto object-contain" />
           </button>
@@ -1092,7 +1093,7 @@ export default function Home() {
                 <FlagIcon flag={activeLangFlag} />
               </button>
               {isLangMenuOpen && (
-                <div className="drop-in absolute right-0 top-full mt-3 w-72 bg-[#0f141c] border border-[#171f2b] rounded-2xl shadow-2xl overflow-hidden z-50 p-3 grid grid-cols-2 gap-1.5">
+                <div className="drop-in absolute right-0 top-full mt-3 w-72 bg-[#121822] border border-[#18202a] rounded-2xl shadow-2xl overflow-hidden z-50 p-3 grid grid-cols-2 gap-1.5">
                   <div className="col-span-2 text-[10px] font-bold text-zinc-500 uppercase px-2 pb-1 tracking-wider">
                     Язык / Language
                   </div>
@@ -1131,7 +1132,7 @@ export default function Home() {
                 onKeyDown={handleKeyDown}
                 className="w-full bg-[#171d29] border border-transparent focus:border-amber-500/60 rounded-2xl pl-9 pr-9 py-2.5 text-xs placeholder-zinc-500 focus:outline-none transition-colors"
               />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-zinc-400 bg-[#0f141c] px-1.5 py-0.5 rounded">/</span>
+              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-zinc-400 bg-[#121822] px-1.5 py-0.5 rounded">/</span>
               {errorText && <span className="absolute -bottom-5 left-1 text-[10px] text-red-400 font-medium">{errorText}</span>}
             </div>
           </div>
@@ -1143,7 +1144,7 @@ export default function Home() {
             {/* Hero + Top players */}
             <section className={`${CARD} rounded-3xl overflow-hidden flex flex-col`}>
               <div className="grid grid-cols-1 lg:grid-cols-2">
-              <div className="p-10 flex flex-col justify-center gap-6 bg-gradient-to-br from-[#121923] to-[#0f151e]">
+              <div className="p-10 flex flex-col justify-center gap-6 bg-gradient-to-br from-[#121923] to-[#121822]">
                 <img src="/logo.png" alt="IncTiers Logo" className="h-20 w-auto object-contain self-start" />
                 <div>
                   <h2 className="text-3xl font-extrabold tracking-tight mb-3">{t("heroTitle")}</h2>
@@ -1166,7 +1167,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="p-6 lg:border-l border-[#171f2b] flex flex-col gap-4">
+              <div className="p-6 lg:border-l border-[#18202a] flex flex-col gap-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-[11px] font-bold tracking-wider text-zinc-300">
                     <Trophy className="w-3.5 h-3.5 text-amber-400" />
@@ -1181,7 +1182,7 @@ export default function Home() {
               </div>
 
               {/* Server bar (внутри карточки, как на MCTiers) */}
-              <div className="border-t border-[#171f2b] px-6 py-5 flex flex-wrap items-center gap-x-10 gap-y-4 bg-gradient-to-r from-transparent to-[#0f1827]/60">
+              <div className="border-t border-[#18202a] px-6 py-5 flex flex-wrap items-center gap-x-10 gap-y-4 bg-gradient-to-r from-transparent to-[#0f1827]/60">
                 <div className="flex items-center gap-4">
                   <img src="/overall.svg" alt="" className="w-11 h-11 object-contain" />
                   <div className="flex flex-col gap-1.5">
@@ -1228,7 +1229,7 @@ export default function Home() {
                       onClick={() => goTo("rankings", id)}
                       className={`${CARD} rounded-2xl py-5 flex flex-col items-center gap-3 hover:border-[#2a3750] hover:-translate-y-0.5 transition cursor-pointer`}
                     >
-                      <div className="w-14 h-14 rounded-xl bg-[#0b1018] border border-[#171f2b] flex items-center justify-center">
+                      <div className="w-14 h-14 rounded-xl bg-[#0b1018] border border-[#18202a] flex items-center justify-center">
                         <img src={m.icon} alt={m.label} className="w-8 h-8 object-contain" />
                       </div>
                       <span className="text-xs font-bold text-zinc-200">{m.label}</span>
@@ -1357,7 +1358,7 @@ export default function Home() {
                 <h2 className="text-[26px] leading-tight font-bold">{t("faqTitle")}</h2>
                 <p className="text-sm text-zinc-400 mt-1.5">{t("faqDesc")}</p>
               </div>
-              <div className={`${CARD} rounded-2xl overflow-hidden divide-y divide-[#171f2b]`}>
+              <div className={`${CARD} rounded-2xl overflow-hidden divide-y divide-[#18202a]`}>
                 {FAQ_KEYS.map((n) => {
                   const open = openFaq === n
                   return (
@@ -1395,21 +1396,21 @@ export default function Home() {
         {activeTab === "rankings" && (
           <div className="flex flex-col">
             {/* Вкладки режимов */}
-            <div className="flex items-end gap-0.5 overflow-x-auto scrollbar-none relative z-10">
+            <div className="flex items-end gap-1 overflow-x-auto scrollbar-none relative z-10">
               {MODES.map((mode) => {
                 const isActive = selectedMode === mode.id
                 return (
                   <button
                     key={mode.id}
                     onClick={() => setSelectedMode(mode.id)}
-                    className={`w-[100px] shrink-0 flex flex-col items-center gap-1.5 pt-3 pb-2.5 rounded-t-[18px] border border-b-0 transition-all duration-300 ease-out cursor-pointer ${
+                    className={`w-[100px] h-[53px] shrink-0 flex flex-col items-center justify-center gap-0.5 rounded-t-[16px] border border-b-0 transition-all duration-300 ease-out cursor-pointer ${
                       isActive
-                        ? "bg-[#0f151e] border-[#171f2b] text-white border-b-2 border-b-white"
-                        : "bg-[#0c1119] border-[#141b26] text-zinc-500 hover:text-zinc-300"
+                        ? "bg-[#171f2a] border-[#18202a] text-white border-b-2 border-b-white"
+                        : "bg-[#10161d] border-[#18202a] text-zinc-500 hover:text-zinc-300 hover:bg-[#141b26]"
                     }`}
                   >
                     <img src={mode.icon} alt={mode.label} className={`w-6 h-6 object-contain ${isActive ? "" : "opacity-50"}`} />
-                    <span className="text-xs font-bold">{mode.label}</span>
+                    <span className="text-[13px] font-semibold leading-4">{mode.label}</span>
                   </button>
                 )
               })}
@@ -1462,7 +1463,7 @@ export default function Home() {
         {activeTab === "server-ip" && (
           <div className="flex flex-col gap-10 pb-4">
             {/* Верхний баннер с IP и статусом сервера */}
-            <section className={`${CARD} rounded-3xl p-8 md:p-10 bg-gradient-to-br from-[#131924] via-[#0f151e] to-[#0f151e] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8`}>
+            <section className={`${CARD} rounded-3xl p-8 md:p-10 bg-gradient-to-br from-[#131924] via-[#121822] to-[#121822] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8`}>
               <div className="flex flex-col gap-5 max-w-xl">
                 <div className="flex items-center gap-2.5 text-[11px] font-bold tracking-widest text-amber-400 uppercase">
                   <span className="w-4 h-[2px] bg-amber-400 inline-block" />
@@ -1480,7 +1481,7 @@ export default function Home() {
               </div>
 
               {/* Правая карточка SERVER STATUS */}
-              <div className="bg-[#0b1018] border border-[#171f2b] rounded-2xl px-6 py-5 flex items-center gap-5 w-full lg:w-auto lg:min-w-[340px]">
+              <div className="bg-[#0b1018] border border-[#18202a] rounded-2xl px-6 py-5 flex items-center gap-5 w-full lg:w-auto lg:min-w-[340px]">
                 <div className="w-16 h-16 rounded-2xl bg-amber-500/15 flex items-center justify-center shrink-0">
                   <Trophy className="w-9 h-9 text-amber-400" />
                 </div>
@@ -1597,7 +1598,7 @@ export default function Home() {
                 Server questions
               </h2>
 
-              <div className={`${CARD} w-full max-w-[760px] rounded-2xl overflow-hidden divide-y divide-[#171f2b]`}>
+              <div className={`${CARD} w-full max-w-[760px] rounded-2xl overflow-hidden divide-y divide-[#18202a]`}>
                 {[
                   {
                     q: "What is the IncTiers server IP?",
@@ -1726,7 +1727,7 @@ export default function Home() {
                 </button>
 
                 <section className={`${CARD} rounded-2xl p-7 flex items-center gap-6`}>
-                  <div className="w-[100px] h-[100px] shrink-0 rounded-xl bg-[#0b1018] border border-[#171f2b] overflow-hidden flex items-end justify-center">
+                  <div className="w-[100px] h-[100px] shrink-0 rounded-xl bg-[#0b1018] border border-[#18202a] overflow-hidden flex items-end justify-center">
                     <img
                       src={`https://visage.surgeplay.com/bust/200/${pl.skinUsername || pl.username}`}
                       alt={pl.username}
@@ -1760,7 +1761,7 @@ export default function Home() {
                   <span>Since</span>
                   <span className="text-right">Points</span>
                 </div>
-                <div className="divide-y divide-[#171f2b] border-t border-[#171f2b]">
+                <div className="divide-y divide-[#18202a] border-t border-[#18202a]">
                   {rows.map((r) => (
                     <div key={r.mode} className="grid grid-cols-[1.3fr_1.3fr_1fr_1.2fr_0.6fr] px-4 h-12 items-center text-sm hover:bg-white/[0.02] transition-colors">
                       <span className="flex items-center gap-2.5 font-medium text-white">
