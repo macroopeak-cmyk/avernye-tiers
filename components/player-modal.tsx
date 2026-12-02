@@ -71,7 +71,7 @@ export function PlayerModal({ player, isOpen = true, onClose }: PlayerModalProps
 
       <div onClick={onClose} className="absolute inset-0 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200" />
 
-      <div className="relative z-10 w-full max-w-[460px] max-h-[92vh] overflow-y-auto overflow-x-hidden bg-[#121926] border border-[#1c2638] rounded-2xl px-8 py-8 shadow-2xl text-white flex flex-col items-center [&>*]:shrink-0 animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative z-10 w-full max-w-[460px] max-h-[92vh] overflow-y-auto overflow-x-hidden bg-[#121822] border border-[#18202a] rounded-2xl px-8 py-8 shadow-2xl text-white flex flex-col items-center [&>*]:shrink-0 animate-in fade-in zoom-in-95 duration-200">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full bg-[#1b2435] hover:bg-[#243049] text-zinc-300 hover:text-white transition cursor-pointer"
