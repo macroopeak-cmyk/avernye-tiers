@@ -18,13 +18,11 @@ export function RankingTable({ players, compact = false }: RankingTableProps) {
   return (
     <div className={`w-full flex flex-col ${compact ? "gap-2.5" : "gap-2"}`}>
       {!compact && (
-        <div className="hidden md:grid grid-cols-[1fr_auto_auto] px-4 pb-1 text-[11px] font-bold tracking-[0.2em] text-zinc-600 uppercase select-none">
-          <div className="flex gap-16">
-            <span>#</span>
-            <span>Player</span>
-          </div>
-          <span className="w-[66px] text-center">Region</span>
-          <span className="w-[410px] text-center">Tiers</span>
+        <div className="hidden md:flex items-center px-px text-[11px] font-bold tracking-[0.2em] text-zinc-600 uppercase select-none">
+          <span className="w-[148px] shrink-0 pl-4">#</span>
+          <span className="flex-1 pl-2.5">Player</span>
+          <span className="w-[65px] shrink-0 text-center">Region</span>
+          <span className="w-[360px] shrink-0 text-center">Tiers</span>
         </div>
       )}
 
@@ -89,22 +87,22 @@ export function RankingTable({ players, compact = false }: RankingTableProps) {
               onSkinError={() => setSkinErrors((p) => ({ ...p, [player.id]: true }))}
             />
 
-            <div className="flex-1 min-w-0 flex flex-col justify-center gap-0.5 pl-4 pr-3 py-2">
+            <div className="flex-1 min-w-0 flex flex-col justify-center gap-0.5 pl-2.5 pr-3 py-2">
               <span className="text-[20px] leading-tight font-semibold text-[#e3e8f0] truncate">{player.username}</span>
-              <div className="flex items-center gap-1.5 text-[13px] text-[#c5cddb] min-w-0">
-                <img src={title.icon} alt="" className="w-[18px] h-[18px] object-contain shrink-0" />
+              <div className="flex items-center gap-1.5 text-[14px] text-[#c5cddb] min-w-0">
+                <img src={title.icon} alt="" className="w-[20px] h-[20px] object-contain shrink-0" />
                 <span className="truncate">{title.name}</span>
                 <span className="text-[#5d6a80] whitespace-nowrap">({player.points} points)</span>
               </div>
             </div>
 
             <div className="flex items-center justify-center w-[65px] shrink-0 bg-[#171f2b]">
-              <span className={`min-w-[38px] text-center px-1.5 py-2 rounded-md text-[15px] font-extrabold ${region.box}`}>
+              <span className={`min-w-[36px] h-[30px] flex items-center justify-center px-2 rounded-md text-[14px] font-extrabold ${region.box}`}>
                 {player.region || "EU"}
               </span>
             </div>
 
-            <div className="hidden md:flex items-center justify-center gap-1 w-[410px] shrink-0 px-3 rounded-r-[10px]">
+            <div className="hidden md:flex items-center justify-center gap-0 w-[360px] shrink-0 px-2 rounded-r-[10px]">
               {items.map((item) => (
                 <TierChip key={item.mode} item={item} />
               ))}
