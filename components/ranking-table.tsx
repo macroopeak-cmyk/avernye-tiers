@@ -43,7 +43,7 @@ export function RankingTable({ players, compact = false }: RankingTableProps) {
             <div
               key={player.id}
               onClick={() => setSelectedPlayer(player)}
-              className="group relative rounded-2xl bg-[#111a27] border border-[#17212f] hover:bg-[#1b2538] hover:border-[#26334a] hover:scale-[1.026] hover:z-10 hover:shadow-xl hover:shadow-black/30 transition-all duration-200 ease-out cursor-pointer pb-3"
+              className="group relative rounded-2xl bg-[#141b26] border border-[#18202a] hover:bg-[#1b2538] hover:border-[#26334a] hover:scale-[1.026] hover:z-10 hover:shadow-xl hover:shadow-black/30 transition-all duration-200 ease-out cursor-pointer pb-3"
             >
               <div className="flex items-stretch min-h-[52px]">
                 <RankBadge
@@ -80,7 +80,7 @@ export function RankingTable({ players, compact = false }: RankingTableProps) {
           <div
             key={player.id}
             onClick={() => setSelectedPlayer(player)}
-            className="group relative flex items-stretch min-h-[70px] rounded-[10px] bg-[#131b28] border border-[#1a2333] hover:bg-[#1a2538] hover:border-[#2b3a54] hover:-translate-x-3 transition-all duration-200 ease-out cursor-pointer"
+            className="group relative flex items-stretch min-h-[72px] rounded-[10px] bg-[#141b26] border border-[#18202a] hover:bg-[#1a2434] hover:border-[#2b3a54] hover:-translate-x-3 transition-all duration-200 ease-out cursor-pointer"
           >
             <RankBadge
               rank={rank}
@@ -98,13 +98,13 @@ export function RankingTable({ players, compact = false }: RankingTableProps) {
               </div>
             </div>
 
-            <div className="flex items-center justify-center w-[66px] shrink-0 bg-[#0f1621]">
+            <div className="flex items-center justify-center w-[65px] shrink-0 bg-[#171f2b]">
               <span className={`min-w-[38px] text-center px-1.5 py-2 rounded-md text-[15px] font-extrabold ${region.box}`}>
                 {player.region || "EU"}
               </span>
             </div>
 
-            <div className="hidden md:flex items-center justify-center gap-1 w-[410px] shrink-0 px-3 bg-[#101824] rounded-r-[10px]">
+            <div className="hidden md:flex items-center justify-center gap-1 w-[410px] shrink-0 px-3 rounded-r-[10px]">
               {items.map((item) => (
                 <TierChip key={item.mode} item={item} />
               ))}
