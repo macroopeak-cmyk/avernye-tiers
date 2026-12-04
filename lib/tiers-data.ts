@@ -34,16 +34,16 @@ const RAW_PLAYERS: Player[] = [
     id: 1,
     username: "ItzRealZevs",
     region: "EU",
-    tiers: { 
-      Sword: { tier: "LT4", status: "Active", peak: "HT1" },
-      Vanilla: "HT3", 
-      UHC: "HT3", 
-      Axe: "HT4", 
-      NethOP: "HT3", 
-      Pot: "HT4", 
-      SMP: "HT3", 
-      NethPot: "HT3", 
-      Mace: "LT3" 
+    tiers: {
+      Sword: { tier: "HT3", status: "Retired", peak: "HT1" },
+      Vanilla: { tier: "HT2", status: "Retired", peak: "HT1" },
+      UHC: { tier: "HT2", status: "Retired", peak: "HT1" },
+      Axe: { tier: "HT2", status: "Retired", peak: "HT1" },
+      NethOP: { tier: "HT3", status: "Active", peak: "HT1" },
+      Pot: { tier: "HT3", status: "Retired", peak: "HT1" },
+      SMP: { tier: "HT3", status: "Active", peak: "LT1" },
+      NethPot: { tier: "HT3", status: "Active", peak: "HT1" },
+      Mace: { tier: "HT3", status: "Retired", peak: "HT1" },
     },
   },
   {
@@ -86,16 +86,16 @@ const RAW_PLAYERS: Player[] = [
     username: "FrostByte",
     skinUsername: "Swight",
     region: "NA",
-    tiers: { 
+    tiers: {
       Sword: { tier: "HT4", status: "Active", peak: "LT1" },
       Vanilla: "HT3",
-      UHC: { tier: "HT3", status: "Active", peak: "HT1" },
-      Axe: "HT4",
-      NethOP: "HT4",
+      UHC: { tier: "HT2", status: "Retired", peak: "HT1" },
+      Axe: { tier: "HT2", status: "Retired", peak: "HT1" },
+      NethOP: { tier: "HT2", status: "Retired", peak: "HT1" },
       Pot: "HT4",
-      SMP: { tier: "HT3", status: "Active", peak: "LT1" },
-      NethPot: "LT4",
-      Mace: "HT4"
+      SMP: { tier: "HT2", status: "Retired", peak: "HT1" },
+      NethPot: { tier: "HT2", status: "Retired", peak: "HT1" },
+      Mace: "HT4",
     },
   },
   {
