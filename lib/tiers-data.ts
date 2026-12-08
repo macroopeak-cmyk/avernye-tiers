@@ -67,7 +67,7 @@ const RAW_PLAYERS: Player[] = [
 {
     id: 5,
     username: "Novawww",
-    skinUsername: "Camcal",
+    skinUsername: "GalleryWalk",
     region: "EU",
     tiers: { 
       Sword: { tier: "LT2", status: "Active", peak: "HT1" },
