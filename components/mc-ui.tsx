@@ -62,13 +62,25 @@ export function getTierItems(tiers: Record<string, TierEntry> | undefined): Tier
     })
 }
 
+/** Для Restricted-игроков: показываем пик-тиры (если пика нет — текущий тир) */
+export function getPeakItems(tiers: Record<string, TierEntry> | undefined): TierItem[] {
+  return Object.entries(tiers || {})
+    .map(([mode, entry]) => {
+      const d = normalizeTierEntry(entry)
+      const tier = String(d.peak || d.tier || "")
+      return { mode, tier, status: "Active" as TierStatus, peak: undefined, points: getTierPoints(tier) }
+    })
+    .filter((i) => i.tier)
+    .sort((a, b) => b.points - a.points)
+}
+
 export function skinOf(p: Player, size = 100) {
   return `https://visage.surgeplay.com/bust/${size}/${p.skinUsername || p.username}`
 }
 
 /* ---------- Кружок режима + тир ---------- */
 
-export function TierChip({ item, pillAlways = false }: { item: TierItem; pillAlways?: boolean }) {
+export function TierChip({ item, pillAlways = false, peakOnly = false }: { item: TierItem; pillAlways?: boolean; peakOnly?: boolean }) {
   const { mode, tier, status, peak, points } = item
   const retired = status === "Retired"
   const p = tierPalette(tier)
@@ -79,14 +91,23 @@ export function TierChip({ item, pillAlways = false }: { item: TierItem; pillAlw
     <div className="relative group/chip flex flex-col items-center gap-1 w-[38px] shrink-0 cursor-pointer">
       <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 hidden group-hover/chip:flex flex-col items-center z-50 pointer-events-none">
         <div className="bg-[#080b11] border border-[#232c3c] rounded-lg px-3 py-1.5 text-center whitespace-nowrap shadow-2xl">
-          <div className="text-[13px] font-bold text-white leading-tight">
-            {retired ? "Retired " : status === "Inactive" ? "Inactive " : ""}
-            {label}
-          </div>
-          {peak && peak.toUpperCase() !== tier.toUpperCase() && (
-            <div className="text-[10px] text-zinc-400">Peak: <span className="text-[#f5c542]">{peak}</span></div>
+          {peakOnly ? (
+            <>
+              <div className="text-[13px] font-bold text-white leading-tight">Peak {label}</div>
+              <div className="text-[10px] text-zinc-500">Restricted</div>
+            </>
+          ) : (
+            <>
+              <div className="text-[13px] font-bold text-white leading-tight">
+                {retired ? "Retired " : status === "Inactive" ? "Inactive " : ""}
+                {label}
+              </div>
+              {peak && peak.toUpperCase() !== tier.toUpperCase() && (
+                <div className="text-[10px] text-zinc-400">Peak: <span className="text-[#f5c542]">{peak}</span></div>
+              )}
+              <div className="text-[10px] text-zinc-500">{points} points</div>
+            </>
           )}
-          <div className="text-[10px] text-zinc-500">{points} points</div>
         </div>
       </div>
 
