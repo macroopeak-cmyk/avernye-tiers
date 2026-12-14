@@ -22,6 +22,7 @@ export interface Player {
   tiers: Record<string, TierEntry>
   staffRole?: StaffRole
   banned?: boolean // true — игрок в черном списке, полностью скрывается из таблиц
+  restricted?: boolean // true — Restricted: не участвует в рейтингах, но профиль доступен и показывает пик-тиры
 }
 
 export interface RankedPlayer extends Player {
@@ -69,6 +70,7 @@ const RAW_PLAYERS: Player[] = [
     username: "Novawww",
     skinUsername: "GalleryWalk",
     region: "EU",
+    restricted: true,
     tiers: { 
       Sword: { tier: "HT3", status: "Active", peak: "HT1" },
       Vanilla: { tier: "HT3", status: "Active", peak: "HT1" },
