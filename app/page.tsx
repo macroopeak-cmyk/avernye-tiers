@@ -1043,7 +1043,7 @@ export default function Home() {
   }
 
   // Расчет очков и ранжирование игроков
-  const sortedRawPlayers = INITIAL_PLAYERS.filter((p) => !p.banned && Object.keys(p.tiers || {}).length > 0).map((player) => ({
+  const sortedRawPlayers = INITIAL_PLAYERS.filter((p) => !p.banned && !p.restricted && Object.keys(p.tiers || {}).length > 0).map((player) => ({
     ...player,
     points: calculatePlayerPoints(player.tiers),
   })).sort((a, b) => b.points - a.points)
@@ -1057,8 +1057,8 @@ export default function Home() {
     if (e.key === "Enter") {
       e.preventDefault()
       const trimmedQuery = searchQuery.trim()
-      const foundPlayer = rankedPlayers.find(
-        (p) => p.username.toLowerCase() === trimmedQuery.toLowerCase()
+      const foundPlayer = INITIAL_PLAYERS.find(
+        (p) => !p.banned && p.username.toLowerCase() === trimmedQuery.toLowerCase()
       )
 
       if (foundPlayer) {
@@ -2027,27 +2027,30 @@ export default function Home() {
           const rank = rankedPlayers.findIndex((p) => p.id === pl.id) + 1
           const total = rankedPlayers.length
           const regionName = REGION_FULL[pl.region] || pl.region
+          const restricted = !!pl.restricted
 
           const rows = Object.entries(pl.tiers || {})
             .map(([mode, entry]) => ({ mode, ...normalizeTierEntry(entry) }))
             .filter((r) => r.tier && r.status !== "Untested")
-            .map((r) => ({ ...r, pts: getTierPoints(r.tier) }))
+            .map((r) => ({ ...r, pts: getTierPoints(restricted ? r.peak || r.tier : r.tier) }))
             .sort((a, b) => {
-              const ar = a.status === "Retired" ? 1 : 0
-              const br = b.status === "Retired" ? 1 : 0
+              const ar = !restricted && a.status === "Retired" ? 1 : 0
+              const br = !restricted && b.status === "Retired" ? 1 : 0
               return ar !== br ? ar - br : b.pts - a.pts
             })
 
-          const phrases = rows.map(
-            (r) => `${r.status === "Retired" ? "retired " : ""}${r.tier.toUpperCase()} in ${MODE_FULL_NAMES[r.mode] || r.mode}`
+          const phrases = rows.map((r) =>
+            restricted
+              ? `peak ${(r.peak || r.tier).toUpperCase()} in ${MODE_FULL_NAMES[r.mode] || r.mode}`
+              : `${r.status === "Retired" ? "retired " : ""}${r.tier.toUpperCase()} in ${MODE_FULL_NAMES[r.mode] || r.mode}`
           )
           const phraseText =
             phrases.length > 1 ? `${phrases.slice(0, -1).join(", ")} and ${phrases[phrases.length - 1]}` : phrases[0] || ""
 
           const mainRow = rows.find((r) => r.status !== "Retired") || rows[0]
-          const sameTier = mainRow
+          const sameTier = mainRow && !restricted
             ? INITIAL_PLAYERS.filter((p) => {
-                if (p.id === pl.id || p.banned) return false
+                if (p.id === pl.id || p.banned || p.restricted) return false
                 const k = Object.keys(p.tiers || {}).find((m) => m.toLowerCase() === mainRow.mode.toLowerCase())
                 if (!k) return false
                 const d = normalizeTierEntry(p.tiers[k])
@@ -2080,17 +2083,25 @@ export default function Home() {
                   <div className="flex flex-col gap-2 min-w-0">
                     <div className="flex flex-wrap items-center gap-3">
                       <h1 className="text-[34px] leading-none font-extrabold text-white truncate">{pl.username}</h1>
-                      <span className="px-2.5 py-1 rounded-md bg-[#3b3719] text-[#f7d54a] text-xs font-bold">{title.name}</span>
+                      {restricted ? (
+                        <span className="px-2.5 py-1 rounded-md bg-[#4a1b27] text-[#fb7185] text-xs font-bold">Restricted</span>
+                      ) : (
+                        <span className="px-2.5 py-1 rounded-md bg-[#3b3719] text-[#f7d54a] text-xs font-bold">{title.name}</span>
+                      )}
                     </div>
                     <div className="text-[13px] text-zinc-400">
-                      #{rank} of {total.toLocaleString()} overall · {points} points · {regionName}
+                      {restricted
+                        ? `Restricted · unranked · ${regionName}`
+                        : `#${rank} of ${total.toLocaleString()} overall · ${points} points · ${regionName}`}
                     </div>
                   </div>
                 </section>
               </div>
 
               <p className="text-[14px] text-zinc-300 leading-relaxed">
-                {pl.username} is a {regionName} Minecraft PvP player ranked #{rank} of {total.toLocaleString()} overall with {points} points ({title.name}){phraseText ? `: ${phraseText}.` : "."}
+                {restricted
+                  ? `${pl.username} is a restricted ${regionName} Minecraft PvP player and is not ranked. Peak tiers${phraseText ? `: ${phraseText}.` : "."}`
+                  : `${pl.username} is a ${regionName} Minecraft PvP player ranked #${rank} of ${total.toLocaleString()} overall with ${points} points (${title.name})${phraseText ? `: ${phraseText}.` : "."}`}
               </p>
 
               <section className={`${CARD} rounded-xl overflow-hidden`}>
@@ -2109,13 +2120,23 @@ export default function Home() {
                         {r.mode}
                       </span>
                       <span className="flex items-center gap-2">
-                        <span className={`px-2.5 py-1 rounded-md text-xs font-bold ${PROFILE_TIER_PILL(r.tier)}`}>{r.tier.toUpperCase()}</span>
-                        {r.status === "Retired" && <span className="text-[10px] font-semibold tracking-wider uppercase text-zinc-400">Retired</span>}
-                        {r.status === "Inactive" && <span className="text-[10px] font-semibold tracking-wider uppercase text-orange-400">Inactive</span>}
+                        {restricted ? (
+                          <span className="text-[10px] font-semibold tracking-wider uppercase text-rose-400">Restricted</span>
+                        ) : (
+                          <span className={`px-2.5 py-1 rounded-md text-xs font-bold ${PROFILE_TIER_PILL(r.tier)}`}>{r.tier.toUpperCase()}</span>
+                        )}
+                        {!restricted && r.status === "Retired" && <span className="text-[10px] font-semibold tracking-wider uppercase text-zinc-400">Retired</span>}
+                        {!restricted && r.status === "Inactive" && <span className="text-[10px] font-semibold tracking-wider uppercase text-orange-400">Inactive</span>}
                       </span>
-                      <span className="text-zinc-400">{r.peak || "—"}</span>
+                      <span>
+                        {restricted && (r.peak || r.tier) ? (
+                          <span className={`px-2.5 py-1 rounded-md text-xs font-bold ${PROFILE_TIER_PILL(r.peak || r.tier)}`}>{(r.peak || r.tier).toUpperCase()}</span>
+                        ) : (
+                          <span className="text-zinc-400">{r.peak || "—"}</span>
+                        )}
+                      </span>
                       <span className="text-zinc-400">{r.since || "—"}</span>
-                      <span className="text-right font-bold text-white">{r.pts}</span>
+                      <span className="text-right font-bold text-white">{restricted ? "—" : r.pts}</span>
                     </div>
                   ))}
                 </div>
