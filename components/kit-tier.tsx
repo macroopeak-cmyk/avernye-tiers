@@ -42,7 +42,7 @@ export default function KitTier({ selectedKit }: KitTierProps) {
   let hasActiveHT1 = false
 
   INITIAL_PLAYERS.forEach((player) => {
-    if (player.banned || !player.tiers) return
+    if (player.banned || player.restricted || !player.tiers) return
     const key = Object.keys(player.tiers).find((k) => k.toLowerCase().trim() === kit)
     const raw = key ? player.tiers[key] : undefined
     if (!raw) return
