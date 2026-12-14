@@ -2,8 +2,8 @@
 
 import { createPortal } from "react-dom"
 import { Player, calculatePlayerPoints, INITIAL_PLAYERS, getStaffRoleBadge } from "@/lib/tiers-data"
-import { X, Trophy, ExternalLink } from "lucide-react"
-import { RankBadge, TierChip, EmptyChip, getTierItems, getTitleInfo, skinOf } from "./mc-ui"
+import { X, Trophy, ExternalLink, Ban } from "lucide-react"
+import { RankBadge, TierChip, EmptyChip, getTierItems, getPeakItems, getTitleInfo, skinOf } from "./mc-ui"
 
 const CORE_MODES = ["Vanilla", "UHC", "Pot", "NethOP", "SMP", "Sword", "Axe", "Mace"]
 
@@ -36,16 +36,19 @@ export function PlayerModal({ player, isOpen = true, onClose }: PlayerModalProps
   const points = calculatePlayerPoints(player.tiers)
   const title = getTitleInfo(points)
   const roleBadge = getStaffRoleBadge(player.staffRole)
-  const items = getTierItems(player.tiers)
+  const restricted = !!player.restricted
+  const items = restricted ? getPeakItems(player.tiers) : getTierItems(player.tiers)
   const present = new Set(items.map((i) => i.mode.toLowerCase()))
   const missingModes = CORE_MODES.filter((m) => !present.has(m.toLowerCase()))
 
-  const sorted = [...INITIAL_PLAYERS].sort((a, b) => calculatePlayerPoints(b.tiers) - calculatePlayerPoints(a.tiers))
+  const sorted = INITIAL_PLAYERS.filter((p) => !p.banned && !p.restricted && Object.keys(p.tiers || {}).length > 0).sort((a, b) => calculatePlayerPoints(b.tiers) - calculatePlayerPoints(a.tiers))
   const playerRank = sorted.findIndex((p) => p.id === player.id) + 1
 
   const nameStyle = CUSTOM_NAME_GRADIENTS[player.username] || "text-[#dfe5ee]"
   const ringClass =
-    playerRank === 1
+    restricted
+      ? "border-[#e11d48]/70"
+      : playerRank === 1
       ? "border-[#f0b72f] shadow-[0_0_16px_rgba(240,183,47,0.35)]"
       : playerRank === 2
       ? "border-[#c3d0d6] shadow-[0_0_14px_rgba(195,208,214,0.25)]"
@@ -97,10 +100,17 @@ export function PlayerModal({ player, isOpen = true, onClose }: PlayerModalProps
           <span className={`mt-1 px-2.5 py-0.5 rounded-full text-xs font-bold ${roleBadge.color}`}>{roleBadge.label}</span>
         )}
 
+        {restricted ? (
+          <div className="mt-3 flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#4a1b27] text-[#fb7185]">
+            <Ban className="w-[18px] h-[18px]" />
+            <span className="text-[15px] font-semibold">Restricted</span>
+          </div>
+        ) : (
         <div className={`mt-3 flex items-center gap-2 px-4 py-1.5 rounded-full ${title.pill}`}>
           <img src={title.icon} alt="" className="w-[22px] h-[22px] object-contain" />
           <span className="text-[15px] font-semibold">{title.name}</span>
         </div>
+        )}
 
         <div className="mt-4 text-[17px] font-bold text-[#8b97ab]">{REGION_NAMES[player.region] || player.region}</div>
 
@@ -128,21 +138,30 @@ export function PlayerModal({ player, isOpen = true, onClose }: PlayerModalProps
         <div className="w-full mt-6">
           <div className="text-[17px] text-[#9aa6b8] font-medium mb-2">POSITION</div>
           <div className="flex items-stretch h-[46px] rounded-[10px] bg-[#0e1520] border border-[#1a2333]">
-            <RankBadge rank={playerRank} size="xs" />
+            {restricted ? (
+              <div
+                className="shrink-0 w-[78px] self-stretch rounded-l-[10px] bg-[#4a1b27] flex items-center justify-center text-[#f0506e]"
+                style={{ clipPath: "polygon(0 0, 100% 0, 93% 100%, 0 100%)" }}
+              >
+                <Ban className="w-5 h-5" />
+              </div>
+            ) : (
+              <RankBadge rank={playerRank} size="xs" />
+            )}
             <div className="flex items-center gap-2 pl-3">
               <Trophy className="w-5 h-5 text-[#f59e0b] fill-[#f59e0b]" />
-              <span className="text-[19px] font-extrabold text-white tracking-wide">OVERALL</span>
-              <span className="text-sm text-[#7d8aa0]">({points} points)</span>
+              <span className="text-[19px] font-extrabold text-white tracking-wide">{restricted ? "RESTRICTED" : "OVERALL"}</span>
+              <span className="text-sm text-[#7d8aa0]">{restricted ? "(unranked)" : `(${points} points)`}</span>
             </div>
           </div>
         </div>
 
         {/* TIERS */}
         <div className="w-full mt-5">
-          <div className="text-[17px] text-[#9aa6b8] font-medium mb-2">TIERS</div>
+          <div className="text-[17px] text-[#9aa6b8] font-medium mb-2">{restricted ? "PEAK TIERS" : "TIERS"}</div>
           <div className="rounded-[10px] bg-[#0e1520] border border-[#1a2333] px-3 pt-4 pb-3 flex flex-wrap gap-x-2 gap-y-4">
             {items.map((item) => (
-              <TierChip key={item.mode} item={item} pillAlways />
+              <TierChip key={item.mode} item={item} pillAlways peakOnly={restricted} />
             ))}
             {missingModes.map((m) => (
               <EmptyChip key={`empty-${m}`} />
