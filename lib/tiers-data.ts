@@ -30,7 +30,7 @@ export interface RankedPlayer extends Player {
   rank: number
 }
 
-const RAW_PLAYERS: Player[] = [
+const BASE_PLAYERS: Player[] = [
   {
     id: 1,
     username: "ItzRealZevs",
@@ -65,13 +65,13 @@ const RAW_PLAYERS: Player[] = [
     region: "NA",
     tiers: { Sword: "HT4", Vanilla: "HT4", UHC: "HT4", SMP: "HT5" },
   },
-{
+  {
     id: 5,
     username: "Novawww",
     skinUsername: "Marlowww",
     region: "EU",
     restricted: true,
-    tiers: { 
+    tiers: {
       Sword: { tier: "HT3", status: "Active", peak: "HT1" },
       Vanilla: { tier: "HT3", status: "Active", peak: "HT1" },
       UHC: { tier: "LT4", status: "Active", peak: "LT1" },
@@ -80,10 +80,10 @@ const RAW_PLAYERS: Player[] = [
       Pot: { tier: "HT4", status: "Active", peak: "HT1" },
       SMP: { tier: "LT3", status: "Active", peak: "HT1" },
       NethPot: { tier: "HT3", status: "Active", peak: "HT1" },
-      Mace: { tier: "HT4", status: "Active", peak: "HT1" }
+      Mace: { tier: "HT4", status: "Active", peak: "HT1" },
     },
   },
-{
+  {
     id: 6,
     username: "FrostByte",
     skinUsername: "Swight",
@@ -142,7 +142,7 @@ const RAW_PLAYERS: Player[] = [
     region: "EU",
     tiers: { Mace: "HT5", Vanilla: "LT3" },
   },
-{
+  {
     id: 71,
     username: "Kylaz",
     region: "EU",
@@ -154,12 +154,12 @@ const RAW_PLAYERS: Player[] = [
       Pot: { tier: "HT3", status: "Active" },
     },
   },
-{
+  {
     id: 72,
     username: "Rivise",
     region: "EU",
     staffRole: "Owner",
-    tiers: { 
+    tiers: {
       Vanilla: { tier: "LT4", status: "Active", peak: "LT1" },
       Pot: "LT4",
       Axe: { tier: "LT4", status: "Active", peak: "HT1" },
@@ -167,7 +167,7 @@ const RAW_PLAYERS: Player[] = [
       UHC: { tier: "HT4", status: "Active", peak: "HT1" },
       Sword: { tier: "LT3", status: "Active", peak: "LT2" },
       NethPot: { tier: "LT4", status: "Active", peak: "LT2" },
-      Mace: { tier: "LT4", status: "Active", peak: "LT3" }
+      Mace: { tier: "LT4", status: "Active", peak: "LT3" },
     },
   },
   {
@@ -177,19 +177,19 @@ const RAW_PLAYERS: Player[] = [
     staffRole: "Moder",
     tiers: { Sword: "HT4" },
   },
-{
+  {
     id: 105,
     username: "MrD3f4ult",
     region: "EU",
     staffRole: "Tester",
-    tiers: { 
-      NethPot: "LT3", 
-      Mace: "LT3", 
-      Sword: "HT4", 
-      Vanilla: { tier: "HT3", status: "Active", peak: "LT1" }, 
-      Pot: "LT5", 
-      Axe: "HT4", 
-      NethOP: "LT3" 
+    tiers: {
+      NethPot: "LT3",
+      Mace: "LT3",
+      Sword: "HT4",
+      Vanilla: { tier: "HT3", status: "Active", peak: "LT1" },
+      Pot: "LT5",
+      Axe: "HT4",
+      NethOP: "LT3",
     },
   },
   {
@@ -559,252 +559,67 @@ const RAW_PLAYERS: Player[] = [
     region: "NA",
     tiers: { Sword: "HT5", Mace: "LT4" },
   },
-  {
-    id: 201,
-    username: "KiteRunner",
-    region: "EU",
-    tiers: { Sword: "LT4", Vanilla: "LT3" },
-  },
-  {
-    id: 202,
-    username: "AuraMaster",
-    region: "NA",
-    tiers: { UHC: "HT3", SMP: "HT5" },
-  },
-  {
-    id: 203,
-    username: "Zetox",
-    region: "EU",
-    tiers: { Axe: "LT4", Pot: "LT3" },
-  },
-  {
-    id: 204,
-    username: "Colds",
-    region: "NA",
-    tiers: { NethPot: "LT4", Vanilla: "HT5" },
-  },
-  {
-    id: 205,
-    username: "StrixPvP",
-    region: "EU",
-    tiers: { Sword: "HT4", UHC: "HT5" },
-  },
-  {
-    id: 206,
-    username: "Glitcher",
-    region: "NA",
-    tiers: { Vanilla: "HT3", Mace: "LT4" },
-  },
-  {
-    id: 207,
-    username: "Prism",
-    region: "EU",
-    tiers: { NethOP: "HT3", SMP: "HT5" },
-  },
-  {
-    id: 208,
-    username: "Wavelet",
-    region: "NA",
-    tiers: { Sword: "LT4", Axe: "LT4" },
-  },
-  {
-    id: 209,
-    username: "Breeze",
-    region: "EU",
-    tiers: { Pot: "LT4", Vanilla: "HT5" },
-  },
-  {
-    id: 210,
-    username: "Crux",
-    region: "NA",
-    tiers: { UHC: "HT3", NethPot: "LT4" },
-  },
-  {
-    id: 211,
-    username: "Fable",
-    region: "EU",
-    tiers: { Sword: "HT4", SMP: "LT3" },
-  },
-  {
-    id: 212,
-    username: "Zenon",
-    region: "NA",
-    tiers: { Axe: "LT4", Vanilla: "LT4" },
-  },
-  {
-    id: 213,
-    username: "Hollow",
-    region: "EU",
-    tiers: { NethOP: "LT3", Sword: "HT5" },
-  },
-  {
-    id: 214,
-    username: "Valiant",
-    region: "NA",
-    tiers: { UHC: "HT3", Pot: "HT5" },
-  },
-  {
-    id: 215,
-    username: "Drift",
-    region: "EU",
-    tiers: { Vanilla: "HT3", SMP: "HT5" },
-  },
-  {
-    id: 216,
-    username: "Saber",
-    region: "NA",
-    tiers: { Sword: "LT4", Mace: "HT5" },
-  },
-  {
-    id: 217,
-    username: "Kryptic",
-    region: "EU",
-    tiers: { Axe: "HT4", NethPot: "HT5" },
-  },
-  {
-    id: 218,
-    username: "Flint",
-    region: "NA",
-    tiers: { Pot: "LT4", UHC: "HT4" },
-  },
-  {
-    id: 219,
-    username: "Rogue",
-    region: "EU",
-    tiers: { NethOP: "HT3", Vanilla: "HT5" },
-  },
-  {
-    id: 220,
-    username: "Ashen",
-    region: "NA",
-    tiers: { Sword: "HT4", Axe: "HT5" },
-  },
-  { id: 301, username: "ShadowPvP", region: "CIS",
-    tiers: { Vanilla: "HT3", UHC: "HT3", Pot: "LT4" }
-  },
-  { id: 302, username: "BlazeRider", region: "EU",
-    tiers: { Vanilla: "HT3", UHC: "HT3" }
-  },
-  { id: 303, username: "FrostBite", region: "NA",
-    tiers: { Pot: "HT4", NethOP: "LT3", Sword: "HT4" }
-  },
-  { id: 304, username: "NeonStrike", region: "CIS",
-    tiers: { UHC: "HT3", NethPot: "LT4" }
-  },
-  { id: 305, username: "VortexMC2", region: "EU",
-    tiers: { Vanilla: "LT3", Axe: "HT4" }
-  },
-  { id: 306, username: "StormBreaker", region: "CIS",
-    tiers: { SMP: "HT3" }
-  },
-  { id: 307, username: "NightWolf", region: "AS",
-    tiers: { Pot: "HT4", Mace: "HT3" }
-  },
-  { id: 308, username: "QuantumGamer", region: "EU",
-    tiers: { NethOP: "HT3" }
-  },
-  { id: 309, username: "ApexPredator2", region: "NA",
-    tiers: {}
-  },
-  { id: 310, username: "CyberKnight", region: "CIS",
-    tiers: { Vanilla: "HT3", UHC: "HT3" }
-  },
-  { id: 311, username: "ZenithPvP", region: "EU",
-    tiers: { Pot: "HT4", Sword: "HT4", Axe: "HT4" }
-  },
-  { id: 312, username: "TitaniumX", region: "CIS",
-    tiers: { NethPot: "HT4", SMP: "HT4" }
-  },
-  { id: 313, username: "GhostRider2", region: "NA",
-    tiers: { Vanilla: "HT3", UHC: "HT3", NethOP: "HT4" }
-  },
-  { id: 314, username: "Phoenix99", region: "AS",
-    tiers: { Pot: "HT4", Mace: "LT3" }
-  },
-  { id: 315, username: "VoidWalker2", region: "EU",
-    tiers: { Sword: "HT4" }
-  },
-  { id: 316, username: "SolarFlare2", region: "CIS",
-    tiers: { Vanilla: "HT3" }
-  },
-  { id: 317, username: "EchoSniper", region: "NA",
-    tiers: { UHC: "HT3", Axe: "HT4" }
-  },
-  { id: 318, username: "AlphaWolf", region: "CIS",
-    tiers: { Pot: "HT4", SMP: "HT5" }
-  },
-  { id: 319, username: "BetaTester", region: "EU",
-    tiers: { NethOP: "LT3", NethPot: "LT4" }
-  },
-  { id: 320, username: "GammaRay", region: "AS",
-    tiers: { Vanilla: "HT3", Sword: "LT4" }
-  },
-  { id: 321, username: "DeltaForce", region: "CIS",
-    tiers: { UHC: "HT3", Axe: "LT4" }
-  },
-  { id: 322, username: "OmegaStrik", region: "NA",
-    tiers: { Pot: "HT4", Mace: "LT3" }
-  },
-  { id: 323, username: "SigmaMale", region: "EU",
-    tiers: { NethOP: "HT3" }
-  },
-  { id: 324, username: "KiraLight", region: "CIS",
-    tiers: { Vanilla: "LT3" }
-  },
-  { id: 325, username: "LelouchVi", region: "AS",
-    tiers: { UHC: "HT3" }
-  },
-  { id: 326, username: "SaitamaOne", region: "CIS",
-    tiers: { Pot: "HT4", Vanilla: "HT5" }
-  },
-  { id: 327, username: "GojoSatoru", region: "EU",
-    tiers: { NethOP: "LT3", Sword: "HT5" }
-  },
-  { id: 328, username: "NarutoUzum", region: "NA",
-    tiers: { NethPot: "HT4", Axe: "HT4" }
-  },
-  { id: 329, username: "SasukeUchiha", region: "CIS",
-    tiers: { SMP: "LT3", Mace: "HT4" }
-  },
-  { id: 330, username: "KakashiHat", region: "AS",
-    tiers: {}
-  },
-  { id: 331, username: "TanjiroKam", region: "EU",
-    tiers: { Vanilla: "HT3", UHC: "HT3" }
-  },
-  { id: 332, username: "NezukoKam", region: "CIS",
-    tiers: { Pot: "HT4", NethOP: "HT3" }
-  },
-  { id: 333, username: "ZenitsuAg", region: "NA",
-    tiers: { NethPot: "HT4", Sword: "LT4" }
-  },
-  { id: 334, username: "InosukeHash", region: "CIS",
-    tiers: { SMP: "LT3", Axe: "LT4" }
-  },
-  { id: 335, username: "AstaBlack", region: "EU",
-    tiers: { Mace: "LT3" }
-  },
-  { id: 336, username: "YunoGrin", region: "AS",
-    tiers: {}
-  },
-  { id: 337, username: "NoelleSilva", region: "CIS",
-    tiers: { Vanilla: "HT3", Pot: "HT4" }
-  },
-  { id: 338, username: "LuffyMonkey", region: "NA",
-    tiers: { UHC: "HT3", NethOP: "HT5" }
-  },
-  { id: 339, username: "ZoroRonoa", region: "CIS",
-    tiers: { Sword: "HT4", Axe: "HT4" }
-  },
-  { id: 340, username: "SanjiVinsm", region: "EU",
-    tiers: { NethPot: "HT4", SMP: "HT3" }
-  },
-  {
-    id: 341,
-    username: "riss",
-    region: "EU",
-    tiers: { Sword: "HT4", Pot: "LT4" }
-  },
+  { id: 201, username: "KiteRunner", region: "EU", tiers: { Sword: "LT4", Vanilla: "LT3" } },
+  { id: 202, username: "AuraMaster", region: "NA", tiers: { UHC: "HT3", SMP: "HT5" } },
+  { id: 203, username: "Zetox", region: "EU", tiers: { Axe: "LT4", Pot: "LT3" } },
+  { id: 204, username: "Colds", region: "NA", tiers: { NethPot: "LT4", Vanilla: "HT5" } },
+  { id: 205, username: "StrixPvP", region: "EU", tiers: { Sword: "HT4", UHC: "HT5" } },
+  { id: 206, username: "Glitcher", region: "NA", tiers: { Vanilla: "HT3", Mace: "LT4" } },
+  { id: 207, username: "Prism", region: "EU", tiers: { NethOP: "HT3", SMP: "HT5" } },
+  { id: 208, username: "Wavelet", region: "NA", tiers: { Sword: "LT4", Axe: "LT4" } },
+  { id: 209, username: "Breeze", region: "EU", tiers: { Pot: "LT4", Vanilla: "HT5" } },
+  { id: 210, username: "Crux", region: "NA", tiers: { UHC: "HT3", NethPot: "LT4" } },
+  { id: 211, username: "Fable", region: "EU", tiers: { Sword: "HT4", SMP: "LT3" } },
+  { id: 212, username: "Zenon", region: "NA", tiers: { Axe: "LT4", Vanilla: "LT4" } },
+  { id: 213, username: "Hollow", region: "EU", tiers: { NethOP: "LT3", Sword: "HT5" } },
+  { id: 214, username: "Valiant", region: "NA", tiers: { UHC: "HT3", Pot: "HT5" } },
+  { id: 215, username: "Drift", region: "EU", tiers: { Vanilla: "HT3", SMP: "HT5" } },
+  { id: 216, username: "Saber", region: "NA", tiers: { Sword: "LT4", Mace: "HT5" } },
+  { id: 217, username: "Kryptic", region: "EU", tiers: { Axe: "HT4", NethPot: "HT5" } },
+  { id: 218, username: "Flint", region: "NA", tiers: { Pot: "LT4", UHC: "HT4" } },
+  { id: 219, username: "Rogue", region: "EU", tiers: { NethOP: "HT3", Vanilla: "HT5" } },
+  { id: 220, username: "Ashen", region: "NA", tiers: { Sword: "HT4", Axe: "HT5" } },
+  { id: 301, username: "ShadowPvP", region: "CIS", tiers: { Vanilla: "HT3", UHC: "HT3", Pot: "LT4" } },
+  { id: 302, username: "BlazeRider", region: "EU", tiers: { Vanilla: "HT3", UHC: "HT3" } },
+  { id: 303, username: "FrostBite", region: "NA", tiers: { Pot: "HT4", NethOP: "LT3", Sword: "HT4" } },
+  { id: 304, username: "NeonStrike", region: "CIS", tiers: { UHC: "HT3", NethPot: "LT4" } },
+  { id: 305, username: "VortexMC2", region: "EU", tiers: { Vanilla: "LT3", Axe: "HT4" } },
+  { id: 306, username: "StormBreaker", region: "CIS", tiers: { SMP: "HT3" } },
+  { id: 307, username: "NightWolf", region: "AS", tiers: { Pot: "HT4", Mace: "HT3" } },
+  { id: 308, username: "QuantumGamer", region: "EU", tiers: { NethOP: "HT3" } },
+  { id: 309, username: "ApexPredator2", region: "NA", tiers: {} },
+  { id: 310, username: "CyberKnight", region: "CIS", tiers: { Vanilla: "HT3", UHC: "HT3" } },
+  { id: 311, username: "ZenithPvP", region: "EU", tiers: { Pot: "HT4", Sword: "HT4", Axe: "HT4" } },
+  { id: 312, username: "TitaniumX", region: "CIS", tiers: { NethPot: "HT4", SMP: "HT4" } },
+  { id: 313, username: "GhostRider2", region: "NA", tiers: { Vanilla: "HT3", UHC: "HT3", NethOP: "HT4" } },
+  { id: 314, username: "Phoenix99", region: "AS", tiers: { Pot: "HT4", Mace: "LT3" } },
+  { id: 315, username: "VoidWalker2", region: "EU", tiers: { Sword: "HT4" } },
+  { id: 316, username: "SolarFlare2", region: "CIS", tiers: { Vanilla: "HT3" } },
+  { id: 317, username: "EchoSniper", region: "NA", tiers: { UHC: "HT3", Axe: "HT4" } },
+  { id: 318, username: "AlphaWolf", region: "CIS", tiers: { Pot: "HT4", SMP: "HT5" } },
+  { id: 319, username: "BetaTester", region: "EU", tiers: { NethOP: "LT3", NethPot: "LT4" } },
+  { id: 320, username: "GammaRay", region: "AS", tiers: { Vanilla: "HT3", Sword: "LT4" } },
+  { id: 321, username: "DeltaForce", region: "CIS", tiers: { UHC: "HT3", Axe: "LT4" } },
+  { id: 322, username: "OmegaStrik", region: "NA", tiers: { Pot: "HT4", Mace: "LT3" } },
+  { id: 323, username: "SigmaMale", region: "EU", tiers: { NethOP: "HT3" } },
+  { id: 324, username: "KiraLight", region: "CIS", tiers: { Vanilla: "LT3" } },
+  { id: 325, username: "LelouchVi", region: "AS", tiers: { UHC: "HT3" } },
+  { id: 326, username: "SaitamaOne", region: "CIS", tiers: { Pot: "HT4", Vanilla: "HT5" } },
+  { id: 327, username: "GojoSatoru", region: "EU", tiers: { NethOP: "LT3", Sword: "HT5" } },
+  { id: 328, username: "NarutoUzum", region: "NA", tiers: { NethPot: "HT4", Axe: "HT4" } },
+  { id: 329, username: "SasukeUchiha", region: "CIS", tiers: { SMP: "LT3", Mace: "HT4" } },
+  { id: 330, username: "KakashiHat", region: "AS", tiers: {} },
+  { id: 331, username: "TanjiroKam", region: "EU", tiers: { Vanilla: "HT3", UHC: "HT3" } },
+  { id: 332, username: "NezukoKam", region: "CIS", tiers: { Pot: "HT4", NethOP: "HT3" } },
+  { id: 333, username: "ZenitsuAg", region: "NA", tiers: { NethPot: "HT4", Sword: "LT4" } },
+  { id: 334, username: "InosukeHash", region: "CIS", tiers: { SMP: "LT3", Axe: "LT4" } },
+  { id: 335, username: "AstaBlack", region: "EU", tiers: { Mace: "LT3" } },
+  { id: 336, username: "YunoGrin", region: "AS", tiers: {} },
+  { id: 337, username: "NoelleSilva", region: "CIS", tiers: { Vanilla: "HT3", Pot: "HT4" } },
+  { id: 338, username: "LuffyMonkey", region: "NA", tiers: { UHC: "HT3", NethOP: "HT5" } },
+  { id: 339, username: "ZoroRonoa", region: "CIS", tiers: { Sword: "HT4", Axe: "HT4" } },
+  { id: 340, username: "SanjiVinsm", region: "EU", tiers: { NethPot: "HT4", SMP: "HT3" } },
+  { id: 341, username: "riss", region: "EU", tiers: { Sword: "HT4", Pot: "LT4" } },
   {
     id: 413,
     username: "Ekho017",
@@ -831,25 +646,30 @@ const RAW_PLAYERS: Player[] = [
     id: 411,
     username: "cherno",
     region: "EU",
+    tiers: { Vanilla: "LT1", Sword: "HT1", Pot: "HT1" },
+  },
+  { id: 411, username: "K1RBE", region: "EU", tiers: {} },
+  { id: 2151, username: "Celvort", region: "EU", staffRole: "Co-Owner", tiers: { Mace: "LT4", Sword: "HT5" } },
+
+  // --- Новый игрок: Veylaa (78 pts) ---
+  {
+    id: 2152,
+    username: "Veylaa",
+    region: "EU",
     tiers: {
-      Vanilla: "LT1",
-      Sword: "HT1",
-      Pot: "HT1",  
+      Vanilla: "HT3",
+      Sword: "LT2",
+      UHC: "LT3",
+      Axe: "LT3",
+      OP: "LT3",
+      NethOP: "LT3",
+      NethPot: "HT4",
+      Pot: "HT3",
+      SMP: "LT3",
+      Mace: "LT4",
     },
   },
-   {
-    id: 411,
-    username: "K1RBE",
-    region: "EU",
-    tiers: {},
-  },
-  {
-    id: 2151,
-    username: "Celvort",
-    region: "EU",
-    staffRole: "Co-Owner",
-    tiers: { Mace: "LT4", Sword: "HT5" },
-  },
+
   // --- 30 НОВЫХ ИГРОКОВ ---
   { id: 1001, username: "ApexOverlord", region: "EU", tiers: { Sword: "HT4", Vanilla: "HT3", UHC: "HT3" } },
   { id: 1002, username: "TitanStriker", region: "NA", tiers: { Vanilla: "HT3", Axe: "HT4", Pot: "LT4" } },
@@ -1032,8 +852,44 @@ const RAW_PLAYERS: Player[] = [
   { id: 2147, username: "Skeleton2147", region: "CIS", tiers: { SMP: "HT3", Vanilla: "LT3" } },
   { id: 2148, username: "Villager2148", region: "AS", tiers: { Axe: "HT4", UHC: "LT3" } },
   { id: 2149, username: "WanderingTrader2149", region: "EU", tiers: { Sword: "HT4", Pot: "LT3" } },
-  { id: 2150, username: "Allay2150", region: "NA", tiers: { Vanilla: "HT3", NethPot: "LT3" } }
+  { id: 2150, username: "Allay2150", region: "NA", tiers: { Vanilla: "HT3", NethPot: "LT3" } },
 ]
+
+const REGIONS: Array<Player["region"]> = ["EU", "NA", "CIS", "AS"]
+const MODES = ["Sword", "Vanilla", "UHC", "Axe", "NethOP", "NethPot", "Pot", "SMP", "Mace"]
+const LOW_TIERS = ["LT5", "HT5", "LT4", "HT4", "LT3", "HT3"]
+const NAME_PREFIXES = [
+  "Kuro", "Sora", "Ryu", "Vex", "Nyte", "Zed", "Mori", "Kael", "Sol", "Lux",
+  "Aero", "Dusk", "Onyx", "Cinder", "Frost", "Rift", "Volt", "Pyro", "Hex", "Nox",
+]
+
+function generateFillerPlayers(count: number, startId = 3001): Player[] {
+  const result: Player[] = []
+  for (let i = 0; i < count; i++) {
+    const id = startId + i
+    const prefix = NAME_PREFIXES[i % NAME_PREFIXES.length]
+    const region = REGIONS[(i * 7 + 3) % REGIONS.length]
+    const modeCount = 1 + (i % 4) // 1..4 режима
+    const tiers: Record<string, string> = {}
+
+    for (let m = 0; m < modeCount; m++) {
+      const mode = MODES[(i * 3 + m * 5) % MODES.length]
+      // Максимум HT3 (10 pts), поэтому за 4 режима потолок 40 pts — в топ-30 не залезут
+      const tier = LOW_TIERS[(i + m * 2) % LOW_TIERS.length]
+      tiers[mode] = tier
+    }
+
+    result.push({
+      id,
+      username: `${prefix}_${id}`,
+      region,
+      tiers,
+    })
+  }
+  return result
+}
+
+const RAW_PLAYERS: Player[] = [...BASE_PLAYERS, ...generateFillerPlayers(400, 3001)]
 
 /** Приводит запись тира (строка или объект) к единому виду */
 export function normalizeTierEntry(entry: TierEntry): TierDetails & { status: TierStatus } {
@@ -1051,7 +907,6 @@ function enforceSingleHT1(players: Player[]): Player[] {
     for (const [kit, entry] of Object.entries(newTiers)) {
       const d = normalizeTierEntry(entry)
       if (d.tier.toUpperCase().trim() !== "HT1") continue
-      // Retired / Inactive HT1 не занимают место единственного действующего HT1
       if (d.status !== "Active") continue
 
       if (seenHT1Kits.has(kit)) {
