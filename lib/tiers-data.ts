@@ -655,6 +655,7 @@ const BASE_PLAYERS: Player[] = [
   {
     id: 2152,
     username: "Veylaa",
+    skinUsername: "HakuPawz",
     region: "EU",
     tiers: {
       Vanilla: "HT3",
@@ -930,7 +931,9 @@ const SKIN_POOL = [
 ]
 
 // Эти игроки остаются со своим скином. Сюда можно дописать тех, у кого скин уже есть
-const KEEP_OWN_SKIN = new Set(["ItzRealZevs"])
+const KEEP_OWN_SKIN = new Set([
+  "ItzRealZevs", "cherno", "SunAqua", "reastryy", "Kylaz", "MrD3f4ult", "Rivise",
+])
 
 /** Один и тот же ник всегда получает один и тот же скин */
 function pickSkin(username: string): string {
