@@ -919,7 +919,34 @@ function enforceSingleHT1(players: Player[]): Player[] {
   })
 }
 
-export const INITIAL_PLAYERS: Player[] = enforceSingleHT1(RAW_PLAYERS)
+// Ники настоящих аккаунтов, чьи скины раздаются игрокам без скина
+const SKIN_POOL = [
+  "Dream", "Technoblade", "Sapnap", "GeorgeNotFound", "BadBoyHalo", "Skeppy",
+  "Punz", "Purpled", "TommyInnit", "Tubbo", "Ph1LzA", "WilburSoot",
+  "Ranboo", "Fundy", "Quackity", "Antfrost", "CaptainPuffy", "Grian",
+  "MumboJumbo", "GoodTimeWithScar", "Iskall85", "Xisuma", "Etho", "Docm77",
+  "CaptainSparklez", "DanTDM", "Notch", "jeb_", "Dinnerbone", "Fruitberries",
+  "Illumina", "Smallishbeans", "LDShadowLady", "PearlescentMoon", "GeminiTay", "Marlowww",
+]
+
+// Эти игроки остаются со своим скином. Сюда можно дописать тех, у кого скин уже есть
+const KEEP_OWN_SKIN = new Set(["ItzRealZevs"])
+
+/** Один и тот же ник всегда получает один и тот же скин */
+function pickSkin(username: string): string {
+  let hash = 0
+  for (const char of username) hash = (hash * 31 + char.charCodeAt(0)) >>> 0
+  return SKIN_POOL[hash % SKIN_POOL.length]
+}
+
+function assignSkins(players: Player[]): Player[] {
+  return players.map((player) => {
+    if (player.skinUsername || KEEP_OWN_SKIN.has(player.username)) return player
+    return { ...player, skinUsername: pickSkin(player.username) }
+  })
+}
+
+export const INITIAL_PLAYERS: Player[] = assignSkins(enforceSingleHT1(RAW_PLAYERS))
 
 export const TIER_POINTS: Record<string, number> = {
   "HT1": 60,
